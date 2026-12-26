@@ -1,9 +1,9 @@
 'use client'
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import Image from 'next/image'
 import { useCallback, useEffect, useState } from 'react'
 import type { Project } from '@/data/projects'
+import ResponsiveImage from './ResponsiveImage'
 
 type ProjectPatchProps = {
   project: Project
@@ -67,16 +67,15 @@ export function ProjectPatch({ project, index }: ProjectPatchProps) {
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className={`group absolute inset-0 block h-full w-full cursor-zoom-in ${focusRing} focus-visible:outline-offset-[-2px]`}
+              className={`group absolute inset-0 flex h-full w-full cursor-zoom-in items-center justify-center [&>picture]:flex [&>picture]:h-full [&>picture]:w-full [&>picture]:items-center [&>picture]:justify-center ${focusRing} focus-visible:outline-offset-[-2px]`}
               aria-label={`Enlarge image for ${project.title}`}
             >
-              <Image
+              <ResponsiveImage
                 key={currentImage.src}
                 src={currentImage.src}
                 alt={`${project.title} - ${currentImage.label}`}
-                fill
                 sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover object-top transition-opacity duration-500 motion-safe:group-hover:opacity-95"
+                className="max-h-full max-w-full object-contain object-center transition-opacity duration-500 motion-safe:group-hover:opacity-95"
               />
               <div className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-3 py-1 text-xs font-medium text-ink shadow-sm opacity-90 transition-opacity group-hover:opacity-100">
                 <svg className="h-3.5 w-3.5 text-brand-green-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -252,13 +251,11 @@ export function ProjectPatch({ project, index }: ProjectPatchProps) {
                 </div>
               </div>
               <div className="relative mt-2 flex max-h-[82vh] items-center justify-center overflow-auto">
-                <Image
+                <ResponsiveImage
                   src={currentImage.src}
                   alt={`${project.title} - ${currentImage.label}`}
-                  width={1920}
-                  height={1080}
-                  className="max-h-[82vh] w-auto rounded-md object-contain"
-                  priority
+                  loading="eager"
+                  className="max-h-[82vh] max-w-full rounded-md object-contain object-center"
                 />
 
                 {gallery.length > 1 ? (

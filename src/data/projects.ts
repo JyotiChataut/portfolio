@@ -85,6 +85,42 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "travel",
+    title: "Smart Travel Management System",
+    description:
+      "A travel browsing interface designed for clear destination discovery, special deals, curated categories, and fluid responsive navigation across devices.",
+    tags: ["Grid & Flexbox", "Reusable UI", "Responsive UX", "CSS3"],
+    repo: "https://github.com/alpinemarketingstudio/Golden-Travel",
+    image: "/images/travel-vangogh.svg",
+    variant: "compact",
+    caseStudy: {
+      problem:
+        "Travel portals easily become cluttered with competing visual banners, flight deals, and dense hotel listings that overwhelm travelers.",
+      approach:
+        "Applied balanced CSS grid and flex systems to structure content hierarchy, accompanied by reusable cards and refined hover states.",
+      outcome:
+        "A structured, intuitive travel exploration interface with clear user paths for comparing packages and destinations.",
+    },
+  },
+  {
+    id: "recipe",
+    title: "Recipe Management Web Application",
+    description:
+      "A structured recipe management web app engineered to display detailed ingredients, cooking instructions, prep timings, and high-res culinary images in a clean, kitchen-friendly format.",
+    tags: ["HTML5", "CSS3", "Responsive Design", "Git"],
+    repo: "https://github.com/JyotiChataut/reciepe",
+    image: "/images/recipe-vangogh.svg",
+    variant: "compact",
+    caseStudy: {
+      problem:
+        "Home cooks need clear, readable step-by-step guidance without clutter or accidental misreading during active food preparation.",
+      approach:
+        "Designed logical component blocks grouping prep times, checklist ingredients, and sequentially ordered step instructions with accessible typography.",
+      outcome:
+        "A dependable, mobile-friendly culinary guide optimized for easy reading and fast cooking reference.",
+    },
+  },
+  {
     id: "chrochet",
     title: "Chrochet: Handcrafted Showcase & Store",
     description:
@@ -125,42 +161,6 @@ export const projects: Project[] = [
         "Created an immersive visual presentation with custom video reel players, popup inspection cards, tactile photo galleries, and Framer Motion transitions designed around warm, crafted aesthetics.",
       outcome:
         "An engaging web showcase that elevates handcrafted products, connects artisan storytelling with digital browsing, and stays smooth on mobile and desktop.",
-    },
-  },
-  {
-    id: "travel",
-    title: "Smart Travel Management System",
-    description:
-      "A travel browsing interface designed for clear destination discovery, special deals, curated categories, and fluid responsive navigation across devices.",
-    tags: ["Grid & Flexbox", "Reusable UI", "Responsive UX", "CSS3"],
-    repo: "https://github.com/alpinemarketingstudio/Golden-Travel",
-    image: "/images/travel-vangogh.svg",
-    variant: "compact",
-    caseStudy: {
-      problem:
-        "Travel portals easily become cluttered with competing visual banners, flight deals, and dense hotel listings that overwhelm travelers.",
-      approach:
-        "Applied balanced CSS grid and flex systems to structure content hierarchy, accompanied by reusable cards and refined hover states.",
-      outcome:
-        "A structured, intuitive travel exploration interface with clear user paths for comparing packages and destinations.",
-    },
-  },
-  {
-    id: "recipe",
-    title: "Recipe Management Web Application",
-    description:
-      "A structured recipe management web app engineered to display detailed ingredients, cooking instructions, prep timings, and high-res culinary images in a clean, kitchen-friendly format.",
-    tags: ["HTML5", "CSS3", "Responsive Design", "Git"],
-    repo: "https://github.com/JyotiChataut/reciepe",
-    image: "/images/recipe-vangogh.svg",
-    variant: "compact",
-    caseStudy: {
-      problem:
-        "Home cooks need clear, readable step-by-step guidance without clutter or accidental misreading during active food preparation.",
-      approach:
-        "Designed logical component blocks grouping prep times, checklist ingredients, and sequentially ordered step instructions with accessible typography.",
-      outcome:
-        "A dependable, mobile-friendly culinary guide optimized for easy reading and fast cooking reference.",
     },
   },
 ];
