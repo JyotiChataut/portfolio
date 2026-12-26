@@ -1,3 +1,5 @@
+import { DarkBand } from './DarkBand'
+import { ScrollThread } from './ScrollThread'
 import { SectionReveal } from './SectionReveal'
 
 const links = [
@@ -8,9 +10,14 @@ const links = [
 
 export function Contact() {
   return (
-    <section id="contact" className="bg-brand-teal-deep px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <DarkBand id="contact" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <SectionReveal className="mx-auto max-w-[1280px]">
-        <div className="grid gap-10 lg:grid-cols-12">
+        <ScrollThread
+          viewBox="0 0 100 200"
+          d="M 0 100 C 25 40, 50 160, 100 90"
+          className="mx-auto h-16 w-full max-w-md"
+        />
+        <div className="mt-6 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green">Get in touch</p>
             <h2 className="mt-3 font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-on-dark sm:text-5xl">
@@ -35,6 +42,6 @@ export function Contact() {
           </div>
         </div>
       </SectionReveal>
-    </section>
+    </DarkBand>
   )
 }

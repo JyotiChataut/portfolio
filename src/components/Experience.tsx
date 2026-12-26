@@ -36,7 +36,7 @@ export function Experience() {
       <SectionReveal className="mx-auto max-w-[1280px]">
         <div className="grid gap-10 rounded-lg border border-hairline bg-canvas p-8 sm:p-10 lg:grid-cols-12 lg:p-14">
           <div className="lg:col-span-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green">Experience</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green-dark">Experience</p>
             <h2 className="mt-3 font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-ink sm:text-5xl">
               Work and practice
             </h2>

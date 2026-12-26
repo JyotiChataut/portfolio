@@ -5,7 +5,7 @@ export function About() {
     <section id="about" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <SectionReveal className="mx-auto grid max-w-[1280px] gap-10 rounded-lg border border-hairline bg-canvas p-8 sm:p-10 lg:grid-cols-12 lg:p-14">
         <div className="lg:col-span-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green">Who I am</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green-dark">Who I am</p>
           <h2 className="mt-3 font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-ink sm:text-5xl">
             About the maker
           </h2>
