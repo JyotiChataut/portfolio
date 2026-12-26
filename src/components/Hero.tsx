@@ -1,41 +1,105 @@
 'use client'
 
+import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
 import { DarkBand } from './DarkBand'
 
+const ease = [0.16, 1, 0.3, 1] as const
+
 export function Hero() {
+  const reduceMotion = useReducedMotion()
+  const sectionRef = useRef<HTMLElement>(null)
+  const frameRef = useRef(0)
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section || reduceMotion || !window.matchMedia('(pointer: fine)').matches) return
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (frameRef.current) return
+      const rect = section.getBoundingClientRect()
+      const x = ((event.clientX - rect.left) / rect.width) * 100
+      const y = ((event.clientY - rect.top) / rect.height) * 100
+      frameRef.current = requestAnimationFrame(() => {
+        frameRef.current = 0
+        section.style.setProperty('--mx', `${x}%`)
+        section.style.setProperty('--my', `${y}%`)
+      })
+    }
+
+    const onPointerLeave = () => {
+      if (frameRef.current) {
+        cancelAnimationFrame(frameRef.current)
+        frameRef.current = 0
+      }
+      section.style.setProperty('--mx', '50%')
+      section.style.setProperty('--my', '40%')
+    }
+
+    section.addEventListener('pointermove', onPointerMove)
+    section.addEventListener('pointerleave', onPointerLeave)
+    return () => {
+      section.removeEventListener('pointermove', onPointerMove)
+      section.removeEventListener('pointerleave', onPointerLeave)
+      if (frameRef.current) cancelAnimationFrame(frameRef.current)
+    }
+  }, [reduceMotion])
+
+  const item = {
+    hidden: { opacity: 0, y: reduceMotion ? 0 : 24 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduceMotion ? 0 : 0.6, ease },
+    },
+  }
+
+  const focusRing =
+    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green'
+
   return (
     <DarkBand
+      ref={sectionRef}
       id="hero"
-      className="relative flex min-h-[calc(100dvh-6rem)] items-center overflow-hidden pb-12 pt-24 lg:pb-16 lg:pt-24"
+      className="relative flex min-h-[100svh] pt-28"
       aria-label="Jyoti Chataut portfolio hero"
     >
-      <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-10">
-        <div className="relative z-10 lg:col-span-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green">
-            Frontend &amp; design
-          </p>
-          <h1 className="mt-4 text-5xl font-semibold leading-[1.05] tracking-tight text-white lg:text-7xl">
-            Jyoti Chataut
-          </h1>
-          <p className="mt-6 max-w-[36ch] text-lg leading-[1.55] text-on-dark-muted">
-            I weave code the way I crochet: stitch by stitch, with care for how each thread connects.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#work"
-              className="rounded-full bg-brand-green px-6 py-2.5 text-sm font-semibold leading-[1.3] text-on-primary transition-colors hover:bg-brand-green-mid focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
-            >
-              View work
-            </a>
-            <a
-              href="#contact"
-              className="rounded-full border border-hairline-dark px-6 py-2.5 text-sm font-semibold leading-[1.3] text-on-dark transition-colors hover:border-brand-green hover:text-brand-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
-            >
-              Start a thread
-            </a>
-          </div>
-        </div>
-      </div>
+      <motion.div
+        className="mx-auto flex w-full flex-1 flex-col items-center justify-center gap-6 px-4 text-center sm:px-6 lg:px-8"
+        initial={reduceMotion ? false : 'hidden'}
+        animate="show"
+        variants={{ show: { transition: { staggerChildren: reduceMotion ? 0 : 0.08 } } }}
+      >
+        <motion.p
+          variants={item}
+          className="font-mono text-xs uppercase tracking-[0.14em] text-on-dark-muted"
+        >
+          Jyoti Chataut — Frontend &amp; Design
+        </motion.p>
+        <motion.h1
+          variants={item}
+          className="hero-title font-display font-medium tracking-[-0.03em] leading-[0.95] text-[clamp(3.5rem,9vw,8rem)]"
+        >
+          I weave code the way I <em className="font-serif italic font-normal">crochet</em>.
+        </motion.h1>
+        <motion.p variants={item} className="mx-auto max-w-xl text-lg text-on-dark-muted">
+          Stitch by stitch, with care for how each thread connects.
+        </motion.p>
+        <motion.div variants={item} className="flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#work"
+            className={`rounded-full bg-brand-green px-6 py-3 text-sm font-semibold text-on-primary hover:bg-brand-green-mid ${focusRing}`}
+          >
+            View work
+          </a>
+          <a
+            href="#contact"
+            className={`rounded-full border border-hairline-dark px-6 py-3 text-sm font-semibold text-on-dark hover:border-brand-green ${focusRing}`}
+          >
+            Start a thread
+          </a>
+        </motion.div>
+      </motion.div>
     </DarkBand>
   )
 }
