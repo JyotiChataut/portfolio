@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Instrument_Sans, Instrument_Serif, Source_Code_Pro } from 'next/font/google'
+import { LightLoom } from '@/components/lightloom/LightLoom'
 import './globals.css'
 
 const instrumentSans = Instrument_Sans({
@@ -167,7 +168,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <LightLoom />
+        {children}
+      </body>
     </html>
   )
 }

@@ -1,16 +1,12 @@
 'use client'
 
-import dynamic from 'next/dynamic'
-
-const WovenSculpture = dynamic(() => import('./hero/WovenSculpture'), {
-  ssr: false,
-})
+import { DarkBand } from './DarkBand'
 
 export function Hero() {
   return (
-    <section
+    <DarkBand
       id="hero"
-      className="relative flex min-h-[calc(100dvh-6rem)] items-center overflow-hidden bg-brand-teal-deep pb-12 pt-24 lg:pb-16 lg:pt-24"
+      className="relative flex min-h-[calc(100dvh-6rem)] items-center overflow-hidden pb-12 pt-24 lg:pb-16 lg:pt-24"
       aria-label="Jyoti Chataut portfolio hero"
     >
       <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-10">
@@ -39,15 +35,7 @@ export function Hero() {
             </a>
           </div>
         </div>
-
-        <div className="relative h-[360px] lg:col-span-6 lg:h-[540px]">
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_55%_50%,rgba(0,237,100,0.10),transparent_62%)]"
-            aria-hidden="true"
-          />
-          <WovenSculpture />
-        </div>
       </div>
-    </section>
+    </DarkBand>
   )
 }

@@ -14,14 +14,16 @@ export default function Home() {
       <header>
         <Navbar />
       </header>
-      <main>
+      <main className="relative z-10">
         <Hero />
-        <About />
-        <Experience />
-        <Work />
-        <Hobbies />
-        <Skills />
-        <Credentials />
+        <div className="relative bg-canvas">
+          <About />
+          <Experience />
+          <Work />
+          <Hobbies />
+          <Skills />
+          <Credentials />
+        </div>
       </main>
       <footer>
         <Contact />
