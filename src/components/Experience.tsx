@@ -21,6 +21,15 @@ const experiences = [
   },
 ]
 
+const professionalSkills = [
+  'Problem Solving',
+  'Fluent Communication',
+  'Analytical Thinking',
+  'Cross-Functional Teamwork & Collaboration',
+  'Independent Technical Research',
+  'Agile Adaptability & Continuous Learning',
+]
+
 export function Experience() {
   return (
     <section id="experience" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
@@ -49,6 +58,22 @@ export function Experience() {
                 </li>
               ))}
             </ol>
+
+            <div className="mt-10 border-t border-hairline pt-8">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green-dark">
+                Professional Skills
+              </h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {professionalSkills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="rounded-full border border-hairline bg-surface-soft px-3.5 py-1.5 text-sm font-medium text-ink"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </SectionReveal>
