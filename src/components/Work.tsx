@@ -12,6 +12,7 @@ import { projects, type Project } from '@/data/projects'
 import { CraftBand } from './CraftBand'
 import { DarkBand } from './DarkBand'
 import { MoreProjects } from './MoreProjects'
+import { ScrollThread } from './ScrollThread'
 import { WorkFrame } from './WorkFrame'
 
 type StackItemProps = {
@@ -67,7 +68,14 @@ export function Work() {
 
   return (
     <DarkBand id="work" className="relative overflow-visible px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <div className="mx-auto max-w-[1280px]">
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[18vw] lg:block">
+        <ScrollThread
+          viewBox="0 0 100 1000"
+          d="M 92 0 C 60 120, 98 220, 70 340 S 30 560, 62 700 S 95 880, 50 1000"
+          className="h-full w-full"
+        />
+      </div>
+      <div className="relative z-10 mx-auto max-w-[1280px]">
         <div className="mb-10 max-w-3xl">
           <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green">
             Selected work
