@@ -6,6 +6,8 @@ type ResponsiveImageProps = {
   sizes?: string
   className?: string
   loading?: 'lazy' | 'eager'
+  onLoad?: () => void
+  onError?: () => void
 }
 
 type ManifestEntry = {
@@ -28,6 +30,8 @@ export default function ResponsiveImage({
   sizes,
   className,
   loading = 'lazy',
+  onLoad,
+  onError,
 }: ResponsiveImageProps) {
   const basename = basenameOf(src)
   const entry = entries[basename]
@@ -41,6 +45,8 @@ export default function ResponsiveImage({
         className={className}
         loading={loading}
         decoding="async"
+        onLoad={onLoad}
+        onError={onError}
       />
     )
   }
@@ -65,6 +71,8 @@ export default function ResponsiveImage({
         loading={loading}
         decoding="async"
         className={className}
+        onLoad={onLoad}
+        onError={onError}
       />
     </picture>
   )

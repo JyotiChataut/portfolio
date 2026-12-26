@@ -1,8 +1,17 @@
 'use client'
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useCallback, useEffect, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type TouchEvent as ReactTouchEvent,
+} from 'react'
 import type { Project } from '@/data/projects'
+import manifest from '../../public/images/optimized/manifest.json'
 import ResponsiveImage from './ResponsiveImage'
 
 type ProjectPatchProps = {
@@ -12,11 +21,22 @@ type ProjectPatchProps = {
 
 const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green'
 const pictureFill = '[&>picture]:flex [&>picture]:h-full [&>picture]:w-full [&>picture]:items-center [&>picture]:justify-center'
+const imageDimensions = manifest as Record<string, { width: number; height: number }>
+
+function aspectRatioOf(src: string): number {
+  const file = src.split('/').pop() ?? ''
+  const dot = file.lastIndexOf('.')
+  const basename = dot === -1 ? file : file.slice(0, dot)
+  const entry = imageDimensions[basename]
+  return entry ? entry.width / entry.height : 4 / 3
+}
 
 export function ProjectPatch({ project, index }: ProjectPatchProps) {
   const [open, setOpen] = useState(false)
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
+  const [imageStatus, setImageStatus] = useState<'loading' | 'loaded' | 'error'>('loading')
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
   const reduceMotion = useReducedMotion()
   const leftHeavy = index % 2 === 0
 
@@ -25,9 +45,43 @@ export function ProjectPatch({ project, index }: ProjectPatchProps) {
     : [{ src: project.image, label: project.title }]
 
   const currentImage = gallery[activeImageIndex] || gallery[0]
+  const aspectRatio = aspectRatioOf(currentImage.src)
 
   const nextImage = useCallback(() => setActiveImageIndex((prev) => (prev + 1) % gallery.length), [gallery.length])
   const prevImage = useCallback(() => setActiveImageIndex((prev) => (prev - 1 + gallery.length) % gallery.length), [gallery.length])
+
+  useEffect(() => {
+    setImageStatus('loading')
+  }, [currentImage.src])
+
+  function handleGalleryKeyDown(e: ReactKeyboardEvent<HTMLDivElement>) {
+    if (lightboxOpen || gallery.length < 2) return
+    if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      nextImage()
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      prevImage()
+    }
+  }
+
+  function handleTouchStart(e: ReactTouchEvent<HTMLDivElement>) {
+    const touch = e.changedTouches[0]
+    touchStart.current = { x: touch.clientX, y: touch.clientY }
+  }
+
+  function handleTouchEnd(e: ReactTouchEvent<HTMLDivElement>) {
+    const start = touchStart.current
+    touchStart.current = null
+    if (!start || gallery.length < 2) return
+    const touch = e.changedTouches[0]
+    const dx = touch.clientX - start.x
+    const dy = touch.clientY - start.y
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0) nextImage()
+      else prevImage()
+    }
+  }
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -63,104 +117,114 @@ export function ProjectPatch({ project, index }: ProjectPatchProps) {
         transition={{ duration: reduceMotion ? 0 : 0.6, ease: [0.16, 1, 0.3, 1] }}
         layout
       >
-        <div className={`${leftHeavy ? 'lg:col-span-7' : 'lg:col-span-5'} flex flex-col overflow-hidden border-b border-hairline bg-surface-soft lg:border-b-0 lg:border-r`}>
-          <div className="relative flex h-[420px] w-full items-center justify-center p-3 sm:h-[540px] sm:p-4 lg:h-[600px]">
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(true)}
-              className={`group flex h-full w-full cursor-zoom-in items-center justify-center ${pictureFill} ${focusRing} focus-visible:outline-offset-[-2px]`}
-              aria-label={`Enlarge image for ${project.title}`}
+        <div
+          className={`${leftHeavy ? 'lg:col-span-7' : 'lg:col-span-5'} flex flex-col overflow-hidden border-b border-hairline bg-surface-soft lg:border-b-0 lg:border-r`}
+          onKeyDown={handleGalleryKeyDown}
+        >
+          <div className="flex w-full items-center justify-center p-2.5 sm:p-4">
+            <div
+              className="relative w-[min(100%,calc(360px*var(--aspect)))] sm:w-[min(100%,calc(460px*var(--aspect)))] lg:w-[min(100%,calc(560px*var(--aspect)))]"
+              style={{ '--aspect': aspectRatio, aspectRatio: String(aspectRatio) } as CSSProperties}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
             >
-              <ResponsiveImage
-                key={currentImage.src}
-                src={currentImage.src}
-                alt={`${project.title} - ${currentImage.label}`}
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="max-h-full max-w-full rounded-md object-contain object-center motion-safe:transition-opacity motion-safe:duration-500 motion-safe:group-hover:opacity-95"
-              />
-            </button>
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                className={`group block h-full w-full cursor-zoom-in overflow-hidden rounded-md ${pictureFill} ${focusRing} focus-visible:outline-offset-[-2px]`}
+                aria-label={`Enlarge image for ${project.title}`}
+              >
+                <ResponsiveImage
+                  key={currentImage.src}
+                  src={currentImage.src}
+                  alt={`${project.title} - ${currentImage.label}`}
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="h-full w-full object-contain object-center motion-safe:transition-opacity motion-safe:duration-500 motion-safe:group-hover:opacity-95"
+                  onLoad={() => setImageStatus('loaded')}
+                  onError={() => setImageStatus('error')}
+                />
+                {imageStatus === 'loading' ? (
+                  <span
+                    className="pointer-events-none absolute inset-0 flex items-center justify-center bg-surface-soft text-xs font-medium text-slate motion-safe:animate-pulse"
+                    role="status"
+                  >
+                    Loading image…
+                  </span>
+                ) : null}
+                {imageStatus === 'error' ? (
+                  <span
+                    className="pointer-events-none absolute inset-0 flex items-center justify-center bg-surface-soft px-4 text-center text-xs font-medium text-slate"
+                    role="status"
+                  >
+                    Image unavailable
+                  </span>
+                ) : null}
+              </button>
 
-            {gallery.length > 1 ? (
-              <>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    prevImage()
-                  }}
-                  className={`absolute left-2.5 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-canvas/90 text-ink opacity-90 backdrop-blur-sm motion-safe:transition-all motion-safe:duration-200 hover:border-brand-green hover:opacity-100 hover:text-brand-green-dark ${focusRing}`}
-                  aria-label="Previous image"
-                >
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    nextImage()
-                  }}
-                  className={`absolute right-2.5 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-canvas/90 text-ink opacity-90 backdrop-blur-sm motion-safe:transition-all motion-safe:duration-200 hover:border-brand-green hover:opacity-100 hover:text-brand-green-dark ${focusRing}`}
-                  aria-label="Next image"
-                >
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </>
-            ) : null}
-
-            <span className="pointer-events-none absolute bottom-4 right-4 rounded-full border border-hairline bg-canvas/90 px-2.5 py-1 text-xs font-medium text-slate backdrop-blur-sm">
-              Click to view
-            </span>
+              {gallery.length > 1 ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      prevImage()
+                    }}
+                    className={`absolute left-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-canvas/80 text-ink backdrop-blur-sm motion-safe:transition-all motion-safe:duration-200 hover:border-brand-green hover:text-brand-green-dark ${focusRing}`}
+                    aria-label="Previous image"
+                  >
+                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      nextImage()
+                    }}
+                    className={`absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-canvas/80 text-ink backdrop-blur-sm motion-safe:transition-all motion-safe:duration-200 hover:border-brand-green hover:text-brand-green-dark ${focusRing}`}
+                    aria-label="Next image"
+                  >
+                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                  <span
+                    className="pointer-events-none absolute bottom-2 right-2 rounded-full border border-hairline bg-canvas/85 px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-slate backdrop-blur-sm"
+                    aria-live="polite"
+                  >
+                    {activeImageIndex + 1} / {gallery.length}
+                  </span>
+                </>
+              ) : null}
+            </div>
           </div>
 
           {gallery.length > 1 ? (
             <div className="border-t border-hairline bg-canvas px-3 py-2.5 sm:px-4">
-              {gallery.every((item) => item.src) ? (
-                <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
-                  {gallery.map((item, i) => (
-                    <button
-                      key={`${item.src}-${i}`}
-                      type="button"
-                      onClick={() => setActiveImageIndex(i)}
-                      aria-label={item.label}
-                      aria-pressed={activeImageIndex === i}
-                      className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-md border bg-surface-soft ${pictureFill} ${focusRing} motion-safe:transition-all motion-safe:duration-200 sm:h-16 sm:w-16 ${
-                        activeImageIndex === i
-                          ? 'border-brand-green-dark ring-2 ring-brand-green-dark ring-offset-1'
-                          : 'border-hairline opacity-70 hover:opacity-100'
-                      }`}
-                    >
-                      <ResponsiveImage
-                        src={item.src}
-                        alt=""
-                        sizes="64px"
-                        className="max-h-full max-w-full object-contain object-center"
-                      />
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <div className="flex items-center gap-1 overflow-x-auto">
-                  {gallery.map((item, i) => (
-                    <button
-                      key={`${item.label}-${i}`}
-                      type="button"
-                      onClick={() => setActiveImageIndex(i)}
-                      aria-pressed={activeImageIndex === i}
-                      className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-medium ${focusRing} motion-safe:transition-colors ${
-                        activeImageIndex === i
-                          ? 'bg-surface-soft text-ink'
-                          : 'text-slate hover:text-ink'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-              )}
+              <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
+                {gallery.map((item, i) => (
+                  <button
+                    key={`${item.src}-${i}`}
+                    type="button"
+                    onClick={() => setActiveImageIndex(i)}
+                    aria-label={item.label}
+                    aria-pressed={activeImageIndex === i}
+                    className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-md border bg-surface-soft ${pictureFill} ${focusRing} motion-safe:transition-all motion-safe:duration-200 sm:h-16 sm:w-16 ${
+                      activeImageIndex === i
+                        ? 'border-brand-green-dark ring-1 ring-brand-green-dark ring-offset-1'
+                        : 'border-hairline opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <ResponsiveImage
+                      src={item.src}
+                      alt=""
+                      sizes="64px"
+                      className="h-full w-full object-cover object-center"
+                    />
+                  </button>
+                ))}
+              </div>
             </div>
           ) : null}
         </div>
@@ -275,13 +339,35 @@ export function ProjectPatch({ project, index }: ProjectPatchProps) {
                   </button>
                 </div>
               </div>
-              <div className="relative mt-2 flex max-h-[82vh] items-center justify-center overflow-auto">
+              <div
+                className="relative mt-2 flex max-h-[82vh] items-center justify-center overflow-auto"
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+              >
                 <ResponsiveImage
                   src={currentImage.src}
                   alt={`${project.title} - ${currentImage.label}`}
                   loading="eager"
                   className="max-h-[82vh] max-w-full rounded-md object-contain object-center"
+                  onLoad={() => setImageStatus('loaded')}
+                  onError={() => setImageStatus('error')}
                 />
+                {imageStatus === 'loading' ? (
+                  <span
+                    className="pointer-events-none absolute inset-0 flex items-center justify-center bg-canvas-dark text-xs font-medium text-on-dark-muted motion-safe:animate-pulse"
+                    role="status"
+                  >
+                    Loading image…
+                  </span>
+                ) : null}
+                {imageStatus === 'error' ? (
+                  <span
+                    className="pointer-events-none absolute inset-0 flex items-center justify-center bg-canvas-dark text-xs font-medium text-on-dark-muted"
+                    role="status"
+                  >
+                    Image unavailable
+                  </span>
+                ) : null}
 
                 {gallery.length > 1 ? (
                   <>
