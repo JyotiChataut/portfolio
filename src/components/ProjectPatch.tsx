@@ -11,6 +11,7 @@ type ProjectPatchProps = {
 }
 
 const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green'
+const pictureFill = '[&>picture]:flex [&>picture]:h-full [&>picture]:w-full [&>picture]:items-center [&>picture]:justify-center'
 
 export function ProjectPatch({ project, index }: ProjectPatchProps) {
   const [open, setOpen] = useState(false)
@@ -62,12 +63,12 @@ export function ProjectPatch({ project, index }: ProjectPatchProps) {
         transition={{ duration: reduceMotion ? 0 : 0.6, ease: [0.16, 1, 0.3, 1] }}
         layout
       >
-        <div className={`${leftHeavy ? 'lg:col-span-7' : 'lg:col-span-5'} flex flex-col justify-between overflow-hidden border-b border-hairline bg-surface lg:border-b-0 lg:border-r`}>
-          <div className="relative aspect-[16/10] w-full min-h-[300px] sm:min-h-[380px] lg:min-h-[440px]">
+        <div className={`${leftHeavy ? 'lg:col-span-7' : 'lg:col-span-5'} flex flex-col overflow-hidden border-b border-hairline bg-surface-soft lg:border-b-0 lg:border-r`}>
+          <div className="relative flex h-[420px] w-full items-center justify-center p-3 sm:h-[540px] sm:p-4 lg:h-[600px]">
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className={`group absolute inset-0 flex h-full w-full cursor-zoom-in items-center justify-center [&>picture]:flex [&>picture]:h-full [&>picture]:w-full [&>picture]:items-center [&>picture]:justify-center ${focusRing} focus-visible:outline-offset-[-2px]`}
+              className={`group flex h-full w-full cursor-zoom-in items-center justify-center ${pictureFill} ${focusRing} focus-visible:outline-offset-[-2px]`}
               aria-label={`Enlarge image for ${project.title}`}
             >
               <ResponsiveImage
@@ -75,14 +76,8 @@ export function ProjectPatch({ project, index }: ProjectPatchProps) {
                 src={currentImage.src}
                 alt={`${project.title} - ${currentImage.label}`}
                 sizes="(max-width: 1024px) 100vw, 60vw"
-                className="max-h-full max-w-full object-contain object-center transition-opacity duration-500 motion-safe:group-hover:opacity-95"
+                className="max-h-full max-w-full rounded-md object-contain object-center motion-safe:transition-opacity motion-safe:duration-500 motion-safe:group-hover:opacity-95"
               />
-              <div className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-3 py-1 text-xs font-medium text-ink shadow-sm opacity-90 transition-opacity group-hover:opacity-100">
-                <svg className="h-3.5 w-3.5 text-brand-green-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
-                </svg>
-                <span>Click to view</span>
-              </div>
             </button>
 
             {gallery.length > 1 ? (
@@ -93,7 +88,7 @@ export function ProjectPatch({ project, index }: ProjectPatchProps) {
                     e.stopPropagation()
                     prevImage()
                   }}
-                  className={`absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-hairline bg-canvas p-2 text-ink shadow-sm transition-colors hover:border-brand-green hover:text-brand-green-dark opacity-80 hover:opacity-100 ${focusRing}`}
+                  className={`absolute left-2.5 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-canvas/90 text-ink opacity-90 backdrop-blur-sm motion-safe:transition-all motion-safe:duration-200 hover:border-brand-green hover:opacity-100 hover:text-brand-green-dark ${focusRing}`}
                   aria-label="Previous image"
                 >
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -106,7 +101,7 @@ export function ProjectPatch({ project, index }: ProjectPatchProps) {
                     e.stopPropagation()
                     nextImage()
                   }}
-                  className={`absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-hairline bg-canvas p-2 text-ink shadow-sm transition-colors hover:border-brand-green hover:text-brand-green-dark opacity-80 hover:opacity-100 ${focusRing}`}
+                  className={`absolute right-2.5 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-canvas/90 text-ink opacity-90 backdrop-blur-sm motion-safe:transition-all motion-safe:duration-200 hover:border-brand-green hover:opacity-100 hover:text-brand-green-dark ${focusRing}`}
                   aria-label="Next image"
                 >
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -115,27 +110,57 @@ export function ProjectPatch({ project, index }: ProjectPatchProps) {
                 </button>
               </>
             ) : null}
+
+            <span className="pointer-events-none absolute bottom-4 right-4 rounded-full border border-hairline bg-canvas/90 px-2.5 py-1 text-xs font-medium text-slate backdrop-blur-sm">
+              Click to view
+            </span>
           </div>
 
           {gallery.length > 1 ? (
-            <div className="flex flex-wrap items-center gap-2 border-t border-hairline bg-canvas px-4 py-2.5">
-              <span className="mr-1 text-xs font-medium text-slate">
-                Views:
-              </span>
-              {gallery.map((item, i) => (
-                <button
-                  key={item.src}
-                  type="button"
-                  onClick={() => setActiveImageIndex(i)}
-                  className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${focusRing} ${
-                    activeImageIndex === i
-                      ? 'border-brand-green bg-brand-green-soft text-brand-green-dark'
-                      : 'border-hairline bg-canvas text-slate hover:border-hairline-strong'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+            <div className="border-t border-hairline bg-canvas px-3 py-2.5 sm:px-4">
+              {gallery.every((item) => item.src) ? (
+                <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
+                  {gallery.map((item, i) => (
+                    <button
+                      key={`${item.src}-${i}`}
+                      type="button"
+                      onClick={() => setActiveImageIndex(i)}
+                      aria-label={item.label}
+                      aria-pressed={activeImageIndex === i}
+                      className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-md border bg-surface-soft ${pictureFill} ${focusRing} motion-safe:transition-all motion-safe:duration-200 sm:h-16 sm:w-16 ${
+                        activeImageIndex === i
+                          ? 'border-brand-green-dark ring-2 ring-brand-green-dark ring-offset-1'
+                          : 'border-hairline opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      <ResponsiveImage
+                        src={item.src}
+                        alt=""
+                        sizes="64px"
+                        className="max-h-full max-w-full object-contain object-center"
+                      />
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex items-center gap-1 overflow-x-auto">
+                  {gallery.map((item, i) => (
+                    <button
+                      key={`${item.label}-${i}`}
+                      type="button"
+                      onClick={() => setActiveImageIndex(i)}
+                      aria-pressed={activeImageIndex === i}
+                      className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-medium ${focusRing} motion-safe:transition-colors ${
+                        activeImageIndex === i
+                          ? 'bg-surface-soft text-ink'
+                          : 'text-slate hover:text-ink'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           ) : null}
         </div>
