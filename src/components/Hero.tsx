@@ -80,10 +80,10 @@ export function Hero() {
           variants={item}
           className="hero-title font-display font-medium tracking-[-0.03em] leading-[0.95] text-[clamp(3.5rem,9vw,8rem)]"
         >
-          I weave code the way I <em className="font-serif italic font-normal">crochet</em>.
+          Fullstack craft, built to scale.
         </motion.h1>
         <motion.p variants={item} className="mx-auto max-w-xl text-lg text-on-dark-muted">
-          Stitch by stitch, with care for how each thread connects.
+          Interfaces people feel; backends teams trust.
         </motion.p>
         <motion.div variants={item} className="flex flex-wrap items-center justify-center gap-3">
           <a
