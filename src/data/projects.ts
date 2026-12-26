@@ -7,6 +7,7 @@ export type Project = {
   repo: string;
   image: string;
   variant: "frame" | "compact";
+  frameStyle?: "device" | "photo";
   gallery?: {
     src: string;
     label: string;
@@ -136,6 +137,7 @@ export const projects: Project[] = [
     repo: "https://github.com/JyotiChataut/chrochet",
     image: "/images/chrochet-preview.png",
     variant: "frame",
+    frameStyle: "photo",
     gallery: [
       {
         src: "/images/crochet_1.jpg",
