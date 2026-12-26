@@ -15,14 +15,12 @@ const links = [
 
 export function Navbar() {
   const [active, setActive] = useState('hero')
-  const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const reduceMotion = useReducedMotion()
   const menuRef = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 60)
       const sections = links.map((link) => document.getElementById(link.id)).filter(Boolean) as HTMLElement[]
       let current = links[0].id
       for (const section of sections) {
@@ -80,9 +78,7 @@ export function Navbar() {
   return (
     <>
       <motion.nav
-        className={`fixed top-0 right-0 left-0 z-50 border-b transition-colors ${
-          scrolled ? 'border-hairline bg-canvas' : 'border-hairline bg-canvas'
-        }`}
+        className="fixed top-0 right-0 left-0 z-50 border-b border-hairline bg-canvas transition-colors"
         initial={reduceMotion ? false : { y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: reduceMotion ? 0 : 0.6, ease: [0.16, 1, 0.3, 1] }}
