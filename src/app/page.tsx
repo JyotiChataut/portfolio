@@ -28,7 +28,7 @@ export default function Home() {
         </div>
         <Seam from="light" />
       </main>
-      <footer>
+      <footer className="relative z-10">
         <Contact />
       </footer>
     </>
