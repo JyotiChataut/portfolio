@@ -1,25 +1,101 @@
-import { ProjectPatch } from './ProjectPatch'
-import { projects } from '@/data/projects'
+'use client'
+
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { projects, type Project } from '@/data/projects'
+import { CraftBand } from './CraftBand'
+import { DarkBand } from './DarkBand'
+import { MoreProjects } from './MoreProjects'
+import { WorkFrame } from './WorkFrame'
+
+type StackItemProps = {
+  project: Project
+  index: number
+  total: number
+  scrollYProgress: MotionValue<number>
+  enableScale: boolean
+}
+
+function StackItem({ project, index, total, scrollYProgress, enableScale }: StackItemProps) {
+  const scale = useTransform(
+    scrollYProgress,
+    [index / total, 1],
+    [1, 1 - 0.03 * (total - 1 - index)],
+  )
+
+  return (
+    <motion.div
+      className="mb-10 origin-top lg:sticky lg:top-24 lg:mb-[18vh]"
+      style={{
+        scale: enableScale ? scale : 1,
+        transformOrigin: 'top center',
+      }}
+    >
+      <div className="lg:max-h-[calc(100svh-7rem)]">
+        <WorkFrame project={project} index={index} />
+      </div>
+    </motion.div>
+  )
+}
 
 export function Work() {
+  const listRef = useRef<HTMLDivElement>(null)
+  const reduceMotion = useReducedMotion()
+  const [isDesktop, setIsDesktop] = useState(false)
+
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px)')
+    const update = () => setIsDesktop(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ['start start', 'end end'],
+  })
+
+  const frameProjects = projects.filter((project) => project.variant === 'frame')
+  const enableScale = isDesktop && !reduceMotion
+
   return (
-    <section id="work" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <DarkBand id="work" className="relative overflow-visible px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1280px]">
         <div className="mb-10 max-w-3xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green">Selected work</p>
-          <h2 className="mt-3 font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-ink sm:text-5xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green">
+            Selected work
+          </p>
+          <h2 className="mt-3 font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-on-dark sm:text-5xl">
             Project patches in the weave
           </h2>
-          <p className="mt-4 max-w-[58ch] text-lg leading-[1.5] text-slate">
+          <p className="mt-4 max-w-[58ch] text-lg leading-[1.5] text-on-dark-muted">
             Each project is a patch: a piece of the weave with its own texture, thread, and story.
           </p>
         </div>
-        <div className="grid gap-8 lg:gap-10">
-          {projects.map((project, index) => (
-            <ProjectPatch key={project.id} project={project} index={index} />
+
+        <div ref={listRef}>
+          {frameProjects.map((project, index) => (
+            <StackItem
+              key={project.id}
+              project={project}
+              index={index}
+              total={frameProjects.length}
+              scrollYProgress={scrollYProgress}
+              enableScale={enableScale}
+            />
           ))}
         </div>
+
+        <CraftBand />
+        <MoreProjects />
       </div>
-    </section>
+    </DarkBand>
   )
 }

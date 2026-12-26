@@ -35,7 +35,9 @@ export function WorkFrame({ project, index }: WorkFrameProps) {
   const hasGallery = Boolean(project.gallery && project.gallery.length > 0)
   const gallery = hasGallery
     ? project.gallery!
-    : [{ src: project.image, label: `${project.title} preview` }]
+    : project.image
+      ? [{ src: project.image, label: `${project.title} preview` }]
+      : [{ src: '', label: `${project.title} preview` }]
 
   const currentImage = gallery[activeImageIndex] || gallery[0]
   const frameStyle = project.frameStyle ?? 'device'

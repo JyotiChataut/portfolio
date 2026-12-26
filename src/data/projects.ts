@@ -5,7 +5,7 @@ export type Project = {
   tags: string[];
   url?: string;
   repo: string;
-  image: string;
+  image?: string;
   variant: "frame" | "compact";
   frameStyle?: "device" | "photo";
   gallery?: {
@@ -92,7 +92,6 @@ export const projects: Project[] = [
       "A travel browsing interface designed for clear destination discovery, special deals, curated categories, and fluid responsive navigation across devices.",
     tags: ["Grid & Flexbox", "Reusable UI", "Responsive UX", "CSS3"],
     repo: "https://github.com/alpinemarketingstudio/Golden-Travel",
-    image: "/images/travel-vangogh.svg",
     variant: "compact",
     caseStudy: {
       problem:
@@ -110,7 +109,6 @@ export const projects: Project[] = [
       "A structured recipe management web app engineered to display detailed ingredients, cooking instructions, prep timings, and high-res culinary images in a clean, kitchen-friendly format.",
     tags: ["HTML5", "CSS3", "Responsive Design", "Git"],
     repo: "https://github.com/JyotiChataut/reciepe",
-    image: "/images/recipe-vangogh.svg",
     variant: "compact",
     caseStudy: {
       problem:

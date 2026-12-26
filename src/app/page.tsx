@@ -16,12 +16,12 @@ export default function Home() {
       </header>
       <main className="relative z-10">
         <Hero />
+        <Work />
         <div className="relative bg-canvas">
           <About />
           <Experience />
-          <Work />
-          <Hobbies />
           <Skills />
+          <Hobbies />
           <Credentials />
         </div>
       </main>
