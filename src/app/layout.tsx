@@ -1,11 +1,19 @@
 import type { Metadata, Viewport } from 'next'
-import { Poppins, Source_Code_Pro } from 'next/font/google'
+import { Instrument_Sans, Instrument_Serif, Source_Code_Pro } from 'next/font/google'
 import './globals.css'
 
-const euclid = Poppins({
+const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
-  variable: '--font-euclid',
+  variable: '--font-instrument-sans',
+  display: 'swap',
+})
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-instrument-serif',
   display: 'swap',
 })
 
@@ -20,7 +28,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://jyotichataut.com.np
 
 export const viewport: Viewport = {
   themeColor: '#001E2B',
-  colorScheme: 'light dark',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 }
@@ -152,7 +160,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${euclid.variable} ${sourceCode.variable}`}>
+    <html lang="en" className={`${instrumentSans.variable} ${instrumentSerif.variable} ${sourceCode.variable}`}>
       <head>
         <script
           type="application/ld+json"

@@ -6,6 +6,7 @@ export type Project = {
   url?: string;
   repo: string;
   image: string;
+  variant: "frame" | "compact";
   gallery?: {
     src: string;
     label: string;
@@ -23,12 +24,23 @@ export const projects: Project[] = [
     title: "Nuvola Commerce & Merchant Platform",
     description:
       "A multi-service e-commerce platform: a Next.js 14 storefront, an independent merchant CMS, and a Fastify 5 + PostgreSQL backend with role-based access control.",
-    tags: ["Next.js 14", "Fastify 5", "TypeScript", "Drizzle ORM", "PostgreSQL", "Tailwind CSS"],
+    tags: [
+      "Next.js 14",
+      "Fastify 5",
+      "TypeScript",
+      "Drizzle ORM",
+      "PostgreSQL",
+      "Tailwind CSS",
+    ],
     repo: "https://github.com/JyotiChataut/Nuvola-Market",
     image: "/images/nuvola-market.jpg",
+    variant: "frame",
     gallery: [
       { src: "/images/nuvola-market.jpg", label: "Storefront Catalog" },
-      { src: "/images/nuvola-merchant-dashboard.jpg", label: "Merchant Dashboard" },
+      {
+        src: "/images/nuvola-merchant-dashboard.jpg",
+        label: "Merchant Dashboard",
+      },
       { src: "/images/nuvola-merchant-login.jpg", label: "Console Auth" },
     ],
     caseStudy: {
@@ -45,9 +57,24 @@ export const projects: Project[] = [
     title: "Multi-Tenant Inventory & Ledger SaaS",
     description:
       "An enterprise multi-tenant inventory management system featuring transactional ledger tracking, warehouse stock controls, purchase orders, asynchronous job processing with BullMQ & Redis, and a modern Radix UI dashboard.",
-    tags: ["Next.js 15", "Fastify", "PostgreSQL", "BullMQ", "Redis", "Radix UI", "TanStack Table"],
+    tags: [
+      "Next.js 15",
+      "Fastify",
+      "PostgreSQL",
+      "BullMQ",
+      "Redis",
+      "Radix UI",
+      "TanStack Table",
+    ],
     repo: "https://github.com/JyotiChataut/inventory-management-frontend",
     image: "/images/inventory-platform.jpg",
+    variant: "frame",
+    gallery: [
+      {
+        src: "/images/inventory-platform.jpg",
+        label: "Inventory platform interface",
+      },
+    ],
     caseStudy: {
       problem:
         "Inventory operations demand strict tenant isolation, zero inventory drift, and high responsiveness when handling large SKU catalogs, facility rebalances, and procurement cycles.",
@@ -62,10 +89,35 @@ export const projects: Project[] = [
     title: "Chrochet: Handcrafted Showcase & Store",
     description:
       "A boutique digital storefront and media gallery dedicated to handmade crochet creations, featuring interactive video reels, modal product inspections, dynamic category filters, and smooth motion choreography.",
-    tags: ["Next.js 15", "React 19", "Framer Motion", "Tailwind CSS", "TypeScript"],
+    tags: [
+      "Next.js 15",
+      "React 19",
+      "Framer Motion",
+      "Tailwind CSS",
+      "TypeScript",
+    ],
     url: "https://chrochet.vercel.app/",
     repo: "https://github.com/JyotiChataut/chrochet",
     image: "/images/chrochet-preview.png",
+    variant: "frame",
+    gallery: [
+      {
+        src: "/images/crochet_1.jpg",
+        label: "Autumn granny squares flatlay with cream yarn and hook",
+      },
+      {
+        src: "/images/5.jpg",
+        label: "Granny-square tote bag on a tan leather seat",
+      },
+      {
+        src: "/images/6.jpg",
+        label: "Gray crocheted handbag with a pink spiral charm",
+      },
+      {
+        src: "/images/7.jpg",
+        label: "Mint and pink granny-square bag with a red beaded strap",
+      },
+    ],
     caseStudy: {
       problem:
         "Handmade artisan crafts need visual warmth and tactile appeal online that standard rigid e-commerce templates fail to communicate.",
@@ -83,6 +135,7 @@ export const projects: Project[] = [
     tags: ["Grid & Flexbox", "Reusable UI", "Responsive UX", "CSS3"],
     repo: "https://github.com/alpinemarketingstudio/Golden-Travel",
     image: "/images/travel-vangogh.svg",
+    variant: "compact",
     caseStudy: {
       problem:
         "Travel portals easily become cluttered with competing visual banners, flight deals, and dense hotel listings that overwhelm travelers.",
@@ -100,6 +153,7 @@ export const projects: Project[] = [
     tags: ["HTML5", "CSS3", "Responsive Design", "Git"],
     repo: "https://github.com/JyotiChataut/reciepe",
     image: "/images/recipe-vangogh.svg",
+    variant: "compact",
     caseStudy: {
       problem:
         "Home cooks need clear, readable step-by-step guidance without clutter or accidental misreading during active food preparation.",

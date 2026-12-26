@@ -4,11 +4,8 @@
 
 :root {
   --brand-green: #00ED64;
-  --brand-green-dark: #00684A;
-  --brand-teal-deep: #001E2B;
   --canvas: #FFFFFF;
   --ink: #001E2B;
-  --slate: #5C6C75;
 }
 
 * {
@@ -25,7 +22,7 @@ body {
   overflow-x: clip;
   background: var(--canvas);
   color: var(--ink);
-  font-family: var(--font-euclid), Poppins, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-instrument-sans), system-ui, sans-serif;
 }
 
 ::selection {

@@ -1,0 +1,102 @@
+{
+  "5": {
+    "width": 828,
+    "height": 1104,
+    "widths": [
+      640,
+      828
+    ]
+  },
+  "6": {
+    "width": 828,
+    "height": 1104,
+    "widths": [
+      640,
+      828
+    ]
+  },
+  "7": {
+    "width": 828,
+    "height": 1472,
+    "widths": [
+      640,
+      828
+    ]
+  },
+  "art2": {
+    "width": 828,
+    "height": 1104,
+    "widths": [
+      640,
+      828
+    ]
+  },
+  "art3": {
+    "width": 828,
+    "height": 1104,
+    "widths": [
+      640,
+      828
+    ]
+  },
+  "chrochet-preview": {
+    "width": 1024,
+    "height": 1235,
+    "widths": [
+      640,
+      1024
+    ]
+  },
+  "crochet_1": {
+    "width": 736,
+    "height": 981,
+    "widths": [
+      640,
+      736
+    ]
+  },
+  "crochet_2": {
+    "width": 736,
+    "height": 981,
+    "widths": [
+      640,
+      736
+    ]
+  },
+  "inventory-platform": {
+    "width": 1913,
+    "height": 1057,
+    "widths": [
+      640,
+      1280,
+      1913
+    ]
+  },
+  "nuvola-market": {
+    "width": 1894,
+    "height": 1048,
+    "widths": [
+      640,
+      1280,
+      1894
+    ]
+  },
+  "nuvola-merchant-dashboard": {
+    "width": 1883,
+    "height": 1042,
+    "widths": [
+      640,
+      1280,
+      1883
+    ]
+  },
+  "nuvola-merchant-login": {
+    "width": 1912,
+    "height": 1057,
+    "widths": [
+      640,
+      1280,
+      1912
+    ]
+  }
+}

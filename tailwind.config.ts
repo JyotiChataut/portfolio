@@ -38,9 +38,16 @@ const config: Config = {
         "semantic-warning-text": "#8A6D1F",
       },
       fontFamily: {
-        display: ["var(--font-euclid)", "Poppins", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "Roboto", "sans-serif"],
-        body: ["var(--font-euclid)", "Poppins", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "Roboto", "sans-serif"],
-        mono: ["var(--font-source-code)", "'SF Mono'", "Menlo", "Consolas", "monospace"],
+        display: ["var(--font-instrument-sans)", "system-ui", "sans-serif"],
+        body: ["var(--font-instrument-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-instrument-serif)", "Georgia", "serif"],
+        mono: [
+          "var(--font-source-code)",
+          "'SF Mono'",
+          "Menlo",
+          "Consolas",
+          "monospace",
+        ],
       },
       borderRadius: {
         xs: "4px",
@@ -56,6 +63,7 @@ const config: Config = {
         "elev-2": "rgba(0, 30, 43, 0.08) 0px 4px 12px 0px",
         "elev-3": "rgba(0, 30, 43, 0.12) 0px 12px 24px -4px",
         "elev-4": "rgba(0, 30, 43, 0.16) 0px 16px 48px -8px",
+        thread: "0 8px 24px rgba(0,30,43,0.08)",
       },
     },
   },
