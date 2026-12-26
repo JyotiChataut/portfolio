@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 const links = [
   { id: 'hero', label: 'Home' },
   { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
   { id: 'work', label: 'Work' },
   { id: 'hobbies', label: 'Hobbies' },
   { id: 'skills', label: 'Skills' },
@@ -36,7 +37,7 @@ export function Navbar() {
   }, [])
 
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 640) setMenuOpen(false) }
+    const onResize = () => { if (window.innerWidth >= 1024) setMenuOpen(false) }
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [])
@@ -90,13 +91,13 @@ export function Navbar() {
           </span>
 
           <div className="flex items-center gap-4">
-            <ul className="hidden gap-1 md:flex">
+            <ul className="hidden gap-1 lg:flex">
               {links.map((link) => navLink(link, undefined, 'nav-underline-desktop'))}
             </ul>
 
             <button
               type="button"
-              className="flex h-9 w-9 flex-col items-center justify-center gap-[5px] md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-green focus-visible:outline-offset-2"
+              className="flex h-9 w-9 flex-col items-center justify-center gap-[5px] lg:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-green focus-visible:outline-offset-2"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -115,7 +116,7 @@ export function Navbar() {
           <motion.div
             key="mobile-menu"
             id="mobile-menu"
-            className="fixed inset-x-0 top-16 z-40 border-b border-hairline bg-canvas md:hidden"
+            className="fixed inset-x-0 top-16 z-40 border-b border-hairline bg-canvas lg:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
