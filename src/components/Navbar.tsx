@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 const links = [
   { id: 'hero', label: 'Home' },
   { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
   { id: 'work', label: 'Work' },
   { id: 'hobbies', label: 'Hobbies' },
   { id: 'skills', label: 'Skills' },
