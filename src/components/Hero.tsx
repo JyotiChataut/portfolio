@@ -72,7 +72,7 @@ export function Hero() {
       >
         <motion.p
           variants={item}
-          className="font-mono text-xs uppercase tracking-[0.14em] text-on-dark-muted"
+          className="font-mono text-xs uppercase tracking-[0.14em] text-on-dark"
         >
           Jyoti Chataut — Frontend &amp; Design
         </motion.p>
@@ -82,7 +82,7 @@ export function Hero() {
         >
           Fullstack craft, built to scale.
         </motion.h1>
-        <motion.p variants={item} className="mx-auto max-w-xl text-lg text-on-dark-muted">
+        <motion.p variants={item} className="mx-auto max-w-xl text-lg text-on-dark">
           Interfaces people feel; backends teams trust.
         </motion.p>
         <motion.div variants={item} className="flex flex-wrap items-center justify-center gap-3">
