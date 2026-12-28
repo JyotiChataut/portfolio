@@ -74,7 +74,7 @@ export function Hero() {
           variants={item}
           className="font-mono text-xs uppercase tracking-[0.12em] text-on-dark"
         >
-          Jyoti Chataut — Frontend developer &amp; UI engineer
+          Jyoti Chataut — Frontend / Fullstack developer &amp; UI engineer
         </motion.p>
         <motion.h1
           variants={item}

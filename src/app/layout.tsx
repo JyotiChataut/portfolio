@@ -29,7 +29,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Jyoti Chataut — Frontend Developer & UI Engineer',
+    default: 'Jyoti Chataut — Frontend / Fullstack developer & UI engineer',
     template: '%s | Jyoti Chataut',
   },
   description:
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteUrl,
     siteName: 'Jyoti Chataut Portfolio',
-    title: 'Jyoti Chataut — Frontend Developer & UI Engineer',
+    title: 'Jyoti Chataut — Frontend / Fullstack developer & UI engineer',
     description:
       'Frontend developer and UI engineer crafting deliberate, responsive web interfaces and design-conscious products with React, Next.js, and TypeScript.',
     images: [
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Jyoti Chataut — Frontend Developer & UI Engineer',
+    title: 'Jyoti Chataut — Frontend / Fullstack developer & UI engineer',
     description:
       'Frontend developer and UI engineer crafting deliberate, responsive web interfaces and design-conscious products with React, Next.js, and TypeScript.',
     images: ['/images/og-image.jpg'],
