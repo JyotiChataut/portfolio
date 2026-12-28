@@ -71,24 +71,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "travel",
-    title: "Smart Travel Management System",
-    description:
-      "A travel browsing interface designed for clear destination discovery, special deals, curated categories, and fluid responsive navigation across devices.",
-    tags: ["Grid & Flexbox", "Reusable UI", "Responsive UX", "CSS3"],
-    repo: "https://github.com/alpinemarketingstudio/Golden-Travel",
-    variant: "compact",
-  },
-  {
-    id: "recipe",
-    title: "Recipe Management Web Application",
-    description:
-      "A structured recipe management web app engineered to display detailed ingredients, cooking instructions, prep timings, and high-res culinary images in a clean, kitchen-friendly format.",
-    tags: ["HTML5", "CSS3", "Responsive Design", "Git"],
-    repo: "https://github.com/JyotiChataut/reciepe",
-    variant: "compact",
-  },
-  {
     id: "chrochet",
     title: "Chrochet: Handcrafted Showcase & Store",
     description:
@@ -123,5 +105,23 @@ export const projects: Project[] = [
         label: "Mint and pink granny-square bag with a red beaded strap",
       },
     ],
+  },
+  {
+    id: "travel",
+    title: "Smart Travel Management System",
+    description:
+      "A travel browsing interface designed for clear destination discovery, special deals, curated categories, and fluid responsive navigation across devices.",
+    tags: ["Grid & Flexbox", "Reusable UI", "Responsive UX", "CSS3"],
+    repo: "https://github.com/alpinemarketingstudio/Golden-Travel",
+    variant: "compact",
+  },
+  {
+    id: "recipe",
+    title: "Recipe Management Web Application",
+    description:
+      "A structured recipe management web app engineered to display detailed ingredients, cooking instructions, prep timings, and high-res culinary images in a clean, kitchen-friendly format.",
+    tags: ["HTML5", "CSS3", "Responsive Design", "Git"],
+    repo: "https://github.com/JyotiChataut/reciepe",
+    variant: "compact",
   },
 ];
