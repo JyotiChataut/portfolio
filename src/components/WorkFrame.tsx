@@ -30,6 +30,7 @@ export function WorkFrame({ project, index, total }: WorkFrameProps) {
   const touchStart = useRef<{ x: number; y: number } | null>(null)
   const reduceMotion = useReducedMotion()
 
+  const isPhoto = project.frameStyle === 'photo'
   const hasGallery = Boolean(project.gallery && project.gallery.length > 0)
   const gallery = hasGallery
     ? project.gallery!
@@ -91,7 +92,9 @@ export function WorkFrame({ project, index, total }: WorkFrameProps) {
         <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <div
-              className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-hairline-dark bg-brand-teal-deep"
+              className={`relative overflow-hidden rounded-lg border border-hairline-dark bg-brand-teal-deep ${
+                isPhoto ? 'mx-auto aspect-[3/4] w-full max-w-[420px]' : 'aspect-[16/9] w-full'
+              }`}
               onKeyDown={handleGalleryKeyDown}
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
