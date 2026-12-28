@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from 'next'
-import { Poppins, Source_Code_Pro } from 'next/font/google'
+import { Instrument_Sans, Source_Code_Pro } from 'next/font/google'
+import { LightLoom } from '@/components/lightloom/LightLoom'
 import './globals.css'
 
-const euclid = Poppins({
+const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
-  variable: '--font-euclid',
+  variable: '--font-instrument-sans',
   display: 'swap',
 })
 
@@ -20,7 +21,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://jyotichataut.com.np
 
 export const viewport: Viewport = {
   themeColor: '#001E2B',
-  colorScheme: 'light dark',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 }
@@ -28,7 +29,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Jyoti Chataut — Frontend Developer & UI Engineer',
+    default: 'Jyoti Chataut — Frontend / Fullstack developer & UI engineer',
     template: '%s | Jyoti Chataut',
   },
   description:
@@ -68,7 +69,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteUrl,
     siteName: 'Jyoti Chataut Portfolio',
-    title: 'Jyoti Chataut — Frontend Developer & UI Engineer',
+    title: 'Jyoti Chataut — Frontend / Fullstack developer & UI engineer',
     description:
       'Frontend developer and UI engineer crafting deliberate, responsive web interfaces and design-conscious products with React, Next.js, and TypeScript.',
     images: [
@@ -82,7 +83,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Jyoti Chataut — Frontend Developer & UI Engineer',
+    title: 'Jyoti Chataut — Frontend / Fullstack developer & UI engineer',
     description:
       'Frontend developer and UI engineer crafting deliberate, responsive web interfaces and design-conscious products with React, Next.js, and TypeScript.',
     images: ['/images/og-image.jpg'],
@@ -152,14 +153,17 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${euclid.variable} ${sourceCode.variable}`}>
+    <html lang="en" className={`${instrumentSans.variable} ${sourceCode.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <LightLoom />
+        {children}
+      </body>
     </html>
   )
 }
