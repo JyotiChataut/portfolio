@@ -21,10 +21,10 @@ export function Contact() {
           <div className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green">Get in touch</p>
             <h2 className="mt-3 font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-on-dark sm:text-5xl">
-              Start a thread
+              Open to new roles and projects
             </h2>
             <p className="mt-4 max-w-[42ch] text-lg leading-[1.5] text-[#e7f2ed]">
-              Based in Imadol, Lalitpur. Open to new opportunities across frontend, full-stack, and design-adjacent roles, wherever clean implementation and thoughtful craft matter.
+              Based in Imadol, Lalitpur. Open to new opportunities across frontend, full-stack, and design-adjacent roles, wherever clean implementation and careful interface design matter.
             </p>
           </div>
           <div className="lg:col-span-5">

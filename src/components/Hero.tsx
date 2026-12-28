@@ -74,16 +74,16 @@ export function Hero() {
           variants={item}
           className="font-mono text-xs uppercase tracking-[0.12em] text-on-dark"
         >
-          Jyoti Chataut — Frontend &amp; Design
+          Jyoti Chataut — Frontend developer &amp; UI engineer
         </motion.p>
         <motion.h1
           variants={item}
           className="hero-title font-display font-medium tracking-[-0.03em] leading-[0.95] text-[clamp(3.5rem,9vw,8rem)]"
         >
-          Fullstack craft, built to <span className="font-serif italic font-normal">scale</span>.
+          Frontend interfaces, built end to end.
         </motion.h1>
         <motion.p variants={item} className="mx-auto max-w-xl text-lg text-on-dark">
-          Interfaces people feel; backends teams trust.
+          I design and build responsive web products with Next.js, TypeScript, Fastify, and PostgreSQL.
         </motion.p>
         <motion.div variants={item} className="flex flex-wrap items-center justify-center gap-3">
           <a
@@ -96,7 +96,7 @@ export function Hero() {
             href="#contact"
             className={`rounded-full border border-hairline-dark px-6 py-3 text-sm font-semibold text-on-dark hover:border-brand-green ${focusRing}`}
           >
-            Start a thread
+            Get in touch
           </a>
         </motion.div>
       </motion.div>

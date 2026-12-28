@@ -19,10 +19,10 @@ export function Projects() {
             Selected projects
           </p>
           <h2 className="mt-3 font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-on-dark sm:text-5xl">
-            Project patches in the weave
+            Projects I designed and shipped
           </h2>
           <p className="mt-4 max-w-[58ch] text-lg leading-[1.5] text-on-dark-muted">
-            Each project is a patch: a piece of the weave with its own texture, thread, and story.
+            Commerce, inventory, and content platforms built end to end, with the interface, stack, and system shape included.
           </p>
         </div>
 

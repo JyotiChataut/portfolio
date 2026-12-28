@@ -13,11 +13,6 @@ export type Project = {
     label: string;
   }[];
   architecture?: string[][];
-  caseStudy: {
-    problem: string;
-    approach: string;
-    outcome: string;
-  };
 };
 
 export const projects: Project[] = [
@@ -50,14 +45,6 @@ export const projects: Project[] = [
       ["Fastify 5 API · role-based access"],
       ["PostgreSQL · Drizzle ORM"],
     ],
-    caseStudy: {
-      problem:
-        "Modern commerce platforms often blur administrative logic into customer-facing apps, causing security risks, bloated bundle sizes, and slow checkout experiences under heavy traffic.",
-      approach:
-        "Architected three decoupled services: a Fastify 5 REST API on Drizzle ORM and PostgreSQL, an isolated merchant CMS with capability checks, and a responsive Next.js 14 storefront with idempotent checkout.",
-      outcome:
-        "A resilient, high-throughput commerce ecosystem with instant product discovery, multi-step checkout with server validation, and unified merchant catalog control.",
-    },
   },
   {
     id: "inventory",
@@ -82,14 +69,6 @@ export const projects: Project[] = [
         label: "Inventory platform interface",
       },
     ],
-    caseStudy: {
-      problem:
-        "Inventory operations demand strict tenant isolation, zero inventory drift, and high responsiveness when handling large SKU catalogs, facility rebalances, and procurement cycles.",
-      approach:
-        "Implemented tenant-isolated transactions with Drizzle ORM on PostgreSQL, background queues with BullMQ and Redis, and a Next.js 15 frontend with TanStack Table and Radix UI.",
-      outcome:
-        "A scalable SaaS solution providing real-time stock visibility, audit-proof transaction ledgers, streamlined purchase order workflows, and fast API responses.",
-    },
   },
   {
     id: "travel",
@@ -99,14 +78,6 @@ export const projects: Project[] = [
     tags: ["Grid & Flexbox", "Reusable UI", "Responsive UX", "CSS3"],
     repo: "https://github.com/alpinemarketingstudio/Golden-Travel",
     variant: "compact",
-    caseStudy: {
-      problem:
-        "Travel portals easily become cluttered with competing visual banners, flight deals, and dense hotel listings that overwhelm travelers.",
-      approach:
-        "Applied balanced CSS grid and flex systems to structure content hierarchy, accompanied by reusable cards and refined hover states.",
-      outcome:
-        "A structured, intuitive travel exploration interface with clear user paths for comparing packages and destinations.",
-    },
   },
   {
     id: "recipe",
@@ -116,14 +87,6 @@ export const projects: Project[] = [
     tags: ["HTML5", "CSS3", "Responsive Design", "Git"],
     repo: "https://github.com/JyotiChataut/reciepe",
     variant: "compact",
-    caseStudy: {
-      problem:
-        "Home cooks need clear, readable step-by-step guidance without clutter or accidental misreading during active food preparation.",
-      approach:
-        "Designed logical component blocks grouping prep times, checklist ingredients, and sequentially ordered step instructions with accessible typography.",
-      outcome:
-        "A dependable, mobile-friendly culinary guide optimized for easy reading and fast cooking reference.",
-    },
   },
   {
     id: "chrochet",
@@ -160,13 +123,5 @@ export const projects: Project[] = [
         label: "Mint and pink granny-square bag with a red beaded strap",
       },
     ],
-    caseStudy: {
-      problem:
-        "Handmade artisan crafts need visual warmth and tactile appeal online that standard rigid e-commerce templates fail to communicate.",
-      approach:
-        "Created an immersive visual presentation with custom video reel players, popup inspection cards, tactile photo galleries, and Framer Motion transitions designed around warm, crafted aesthetics.",
-      outcome:
-        "An engaging web showcase that elevates handcrafted products, connects artisan storytelling with digital browsing, and stays smooth on mobile and desktop.",
-    },
   },
 ];

@@ -33,47 +33,46 @@ const professionalSkills = [
 export function Experience() {
   return (
     <section id="experience" className="scroll-mt-16 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <SectionReveal className="mx-auto max-w-[1280px]">
-        <div className="grid gap-10 rounded-lg border border-hairline bg-canvas lg:grid-cols-12">
-          <div className="py-8 sm:py-10 lg:col-span-4 lg:py-14">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green-dark">Experience</p>
-            <h2 className="mt-3 font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-ink sm:text-5xl">
-              Work and practice
-            </h2>
-          </div>
-          <div className="p-8 sm:p-10 lg:col-span-8 lg:p-14">
-            <ol className="space-y-8">
-              {experiences.map((experience) => (
-                <li key={experience.title} className="border-l border-hairline-strong pl-5 sm:pl-6">
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-                    <h3 className="font-display text-2xl font-medium leading-[1.2] text-ink">{experience.title}</h3>
-                    <p className="shrink-0 font-mono text-xs tracking-[0.08em] text-brand-green-dark">{experience.period}</p>
-                  </div>
-                  <p className="mt-2 text-sm italic leading-[1.5] text-slate">{experience.company}</p>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-[1.55] text-slate marker:text-brand-green">
-                    {experience.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
+      <SectionReveal className="mx-auto max-w-[1280px] border-t border-hairline pt-10 lg:pt-14">
+        <div className="max-w-3xl">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green-dark">Experience</p>
+          <h2 className="mt-3 font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-ink sm:text-5xl">
+            Work and practice
+          </h2>
+        </div>
+
+        <div className="mt-10 grid gap-10 lg:grid-cols-12">
+          <ol className="space-y-8 lg:col-span-8">
+            {experiences.map((experience) => (
+              <li key={experience.title} className="border-l border-hairline-strong pl-5 sm:pl-6">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                  <h3 className="font-display text-2xl font-medium leading-[1.2] text-ink">{experience.title}</h3>
+                  <p className="shrink-0 font-mono text-xs tracking-[0.08em] text-brand-green-dark">{experience.period}</p>
+                </div>
+                <p className="mt-2 text-sm italic leading-[1.5] text-slate">{experience.company}</p>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-[1.55] text-slate marker:text-brand-green">
+                  {experience.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+
+          <div className="border-t border-hairline pt-8 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green-dark">
+              Professional Skills
+            </h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {professionalSkills.map((skill) => (
+                <li
+                  key={skill}
+                  className="rounded border border-hairline bg-surface-soft px-3.5 py-1.5 text-sm font-medium text-ink"
+                >
+                  {skill}
                 </li>
               ))}
-            </ol>
-
-            <div className="mt-10 border-t border-hairline pt-8">
-              <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green-dark">
-                Professional Skills
-              </h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {professionalSkills.map((skill) => (
-                  <li
-                    key={skill}
-                    className="rounded-full border border-hairline bg-surface-soft px-3.5 py-1.5 text-sm font-medium text-ink"
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </ul>
           </div>
         </div>
       </SectionReveal>

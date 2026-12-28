@@ -18,7 +18,7 @@ export function MoreProjects() {
         {compactProjects.map(({ project, index }) => (
           <article
             key={project.id}
-            className="flex flex-col justify-between rounded-xl border border-hairline-dark bg-canvas-dark/80 p-6 backdrop-blur-sm transition-colors hover:border-brand-green sm:p-8"
+            className="flex flex-col justify-between rounded-xl border border-hairline-dark bg-canvas-dark p-6 transition-colors hover:border-brand-green sm:p-8"
           >
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green">
@@ -37,7 +37,7 @@ export function MoreProjects() {
                 {project.tags.map((tag) => (
                   <li
                     key={tag}
-                    className="rounded-full border border-hairline-dark px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-on-dark-muted"
+                    className="rounded border border-hairline-dark px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-on-dark-muted"
                   >
                     {tag}
                   </li>

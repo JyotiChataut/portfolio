@@ -5,20 +5,17 @@ const hobbies = [
   {
     title: 'Crochet',
     description:
-      'I weave yarn into fabric the same way I weave code into interfaces. Stitch by stitch, with patience and pattern. Every loop teaches me about structure, tension, and how small decisions shape the whole piece.',
-    color: 'bg-brand-green',
+      'I crochet bags, granny squares, and small accessories from cotton and wool yarn. Following a pattern and adjusting tension teaches patience and shows how small details change the finished piece.',
   },
   {
     title: 'Painting',
     description:
-      'Watercolour and ink let me think about colour, composition, and negative space without a screen. The best layouts I have shipped started as thumbnail sketches on paper.',
-    color: 'bg-brand-teal',
+      'Watercolour and ink let me think about colour, composition, and negative space without a screen. Many layout ideas start as thumbnail sketches on paper.',
   },
   {
     title: 'Art & design research',
     description:
-      'I follow design systems thinking, read about typographic history, and study how textile traditions influence digital interfaces. The more I understand craft outside code, the more intentional my work inside it becomes.',
-    color: 'bg-brand-teal-mid',
+      'I read about typography and design systems, and study how textile traditions shape pattern, color, and structure. I bring those ideas back into interface layouts.',
   },
 ]
 
@@ -43,7 +40,6 @@ export function Hobbies() {
           <div className="grid gap-6 p-6 sm:p-8 lg:col-span-3 lg:p-10">
             {hobbies.map((hobby) => (
               <div key={hobby.title}>
-                <span className={`mb-4 block h-1 w-full origin-left ${hobby.color} transition-transform duration-500 motion-safe:scale-x-[0.12] motion-safe:hover:scale-x-100`} />
                 <h3 className="font-display text-2xl font-medium leading-[1.2] text-ink">
                   {hobby.title}
                 </h3>

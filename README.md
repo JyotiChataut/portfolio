@@ -57,7 +57,7 @@ Output is in `out/` — a fully static site. Deploy `out/` to any static host (V
 - **Animation:** Framer Motion 11
 - **Graphics:** Three.js (Light Loom background shader)
 - **Language:** TypeScript
-- **Fonts:** Instrument Sans, Instrument Serif, Source Code Pro (via `next/font/google`)
+- **Fonts:** Instrument Sans, Source Code Pro (via `next/font/google`)
 
 ## File Structure
 

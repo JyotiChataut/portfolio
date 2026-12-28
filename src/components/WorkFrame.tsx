@@ -10,7 +10,6 @@ import {
 } from 'react'
 import type { Project } from '@/data/projects'
 import { ArchitectureFlow } from './ArchitectureFlow'
-import { CaseStudy } from './CaseStudy'
 import { Lightbox } from './Lightbox'
 import ResponsiveImage from './ResponsiveImage'
 
@@ -83,7 +82,7 @@ export function WorkFrame({ project, index, total }: WorkFrameProps) {
   return (
     <>
       <motion.article
-        className="overflow-hidden rounded-xl border border-hairline-dark bg-canvas-dark/80 backdrop-blur-sm"
+        className="overflow-hidden rounded-xl border border-hairline-dark bg-canvas-dark"
         initial={reduceMotion ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -157,7 +156,7 @@ export function WorkFrame({ project, index, total }: WorkFrameProps) {
               {project.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-full border border-hairline-dark px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-on-dark-muted"
+                  className="rounded border border-hairline-dark px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-on-dark-muted"
                 >
                   {tag}
                 </li>
@@ -187,10 +186,6 @@ export function WorkFrame({ project, index, total }: WorkFrameProps) {
               ) : null}
             </div>
           </div>
-        </div>
-
-        <div className="border-t border-hairline-dark px-6 py-6 sm:px-8 sm:py-8">
-          <CaseStudy caseStudy={project.caseStudy} />
         </div>
       </motion.article>
 

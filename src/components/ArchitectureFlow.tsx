@@ -13,7 +13,7 @@ export function ArchitectureFlow({ tiers }: ArchitectureFlowProps) {
             {tier.map((node) => (
               <div
                 key={node}
-                className="flex-1 rounded-md border border-hairline-dark bg-canvas-dark/70 px-3 py-2 text-center text-xs font-medium text-on-dark"
+                className="flex-1 rounded-md border border-hairline-dark bg-canvas-dark px-3 py-2 text-center text-xs font-medium text-on-dark"
               >
                 {node}
               </div>
