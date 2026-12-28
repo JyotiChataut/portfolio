@@ -34,7 +34,7 @@ type AnimatedStackProps = {
 
 function FeaturedLabel({ index, total }: FeaturedLabelProps) {
   return (
-    <p className="font-mono text-xs uppercase tracking-[0.14em] text-brand-green">
+    <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green">
       Featured 0{index + 1} / 0{total}
     </p>
   )
@@ -119,7 +119,7 @@ export function Work() {
       </div>
       <div className="relative z-10 mx-auto max-w-[1280px]">
         <div className="mb-10 max-w-3xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green">
             Selected work
           </p>
           <h2 className="mt-3 font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-on-dark sm:text-5xl">

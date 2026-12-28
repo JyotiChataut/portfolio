@@ -35,7 +35,7 @@ export function Skills() {
   return (
     <section id="skills" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <SectionReveal className="mx-auto max-w-[1280px]">
-        <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green-dark">What I work with</p>
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green-dark">What I work with</p>
         <h2 className="mt-3 max-w-2xl font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-ink sm:text-5xl">
           Threads I work with
         </h2>
@@ -53,7 +53,7 @@ export function Skills() {
                 <span
                   className={`mb-4 block h-1 w-full origin-left ${thread.color} transition-transform duration-500 motion-safe:scale-x-[0.16] motion-safe:group-hover:scale-x-100`}
                 />
-                <h3 className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green-dark">
+                <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green-dark">
                   {thread.group}
                 </h3>
                 <p className="mt-1.5 text-xs text-slate">{thread.lead}</p>

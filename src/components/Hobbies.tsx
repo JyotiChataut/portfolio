@@ -26,7 +26,7 @@ export function Hobbies() {
   return (
     <section id="hobbies" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <SectionReveal className="mx-auto max-w-[1280px]">
-        <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green-dark">Beyond code</p>
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green-dark">Beyond code</p>
         <h2 className="mt-3 max-w-3xl font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-ink sm:text-5xl">
           Making outside the browser
         </h2>

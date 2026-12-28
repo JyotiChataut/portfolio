@@ -19,11 +19,11 @@ export function Contact() {
         />
         <div className="mt-6 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green">Get in touch</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green">Get in touch</p>
             <h2 className="mt-3 font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-on-dark sm:text-5xl">
               Start a thread
             </h2>
-            <p className="mt-4 max-w-[42ch] text-lg leading-[1.5] text-on-dark-muted">
+            <p className="mt-4 max-w-[42ch] text-lg leading-[1.5] text-[#e7f2ed]">
               Based in Imadol, Lalitpur. Open to new opportunities across frontend, full-stack, and design-adjacent roles, wherever clean implementation and thoughtful craft matter.
             </p>
           </div>
@@ -33,7 +33,7 @@ export function Contact() {
                 <a
                   key={link.label}
                   href={link.href}
-                  className="flex items-center justify-between rounded-full border border-hairline-dark px-6 py-3.5 text-sm font-semibold leading-[1.3] text-on-dark transition-colors hover:border-brand-green hover:text-brand-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-hairline-dark px-6 py-3.5 text-sm font-semibold leading-[1.3] text-on-dark transition-colors hover:border-brand-green hover:text-brand-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green lg:flex lg:justify-between"
                 >
                   {link.label}
                 </a>

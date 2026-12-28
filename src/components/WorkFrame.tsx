@@ -196,7 +196,7 @@ export function WorkFrame({ project, index }: WorkFrameProps) {
                     e.stopPropagation()
                     prevImage()
                   }}
-                  className={`absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-hairline-dark bg-canvas-dark/85 text-on-dark backdrop-blur-sm motion-safe:transition-colors motion-safe:duration-200 hover:border-brand-green hover:text-brand-green ${focusRing}`}
+                  className={`absolute left-3 top-1/2 z-10 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full border border-hairline-dark bg-canvas-dark/85 text-on-dark backdrop-blur-sm motion-safe:transition-colors motion-safe:duration-200 hover:border-brand-green hover:text-brand-green lg:flex lg:h-9 lg:w-9 lg:min-h-0 lg:min-w-0 ${focusRing}`}
                   aria-label="Previous image"
                 >
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -209,7 +209,7 @@ export function WorkFrame({ project, index }: WorkFrameProps) {
                     e.stopPropagation()
                     nextImage()
                   }}
-                  className={`absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-hairline-dark bg-canvas-dark/85 text-on-dark backdrop-blur-sm motion-safe:transition-colors motion-safe:duration-200 hover:border-brand-green hover:text-brand-green ${focusRing}`}
+                  className={`absolute right-3 top-1/2 z-10 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full border border-hairline-dark bg-canvas-dark/85 text-on-dark backdrop-blur-sm motion-safe:transition-colors motion-safe:duration-200 hover:border-brand-green hover:text-brand-green lg:flex lg:h-9 lg:w-9 lg:min-h-0 lg:min-w-0 ${focusRing}`}
                   aria-label="Next image"
                 >
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -217,7 +217,7 @@ export function WorkFrame({ project, index }: WorkFrameProps) {
                   </svg>
                 </button>
                 <span
-                  className="pointer-events-none absolute bottom-3 right-3 rounded-full border border-hairline-dark bg-canvas-dark/85 px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-on-dark-muted backdrop-blur-sm"
+                  className="pointer-events-none absolute bottom-3 right-3 rounded-full border border-hairline-dark bg-canvas-dark/85 px-2.5 py-0.5 text-xs font-medium tabular-nums text-on-dark-muted backdrop-blur-sm"
                   aria-live="polite"
                 >
                   {activeImageIndex + 1} / {gallery.length}
@@ -236,7 +236,7 @@ export function WorkFrame({ project, index }: WorkFrameProps) {
                     onClick={() => setActiveImageIndex(i)}
                     aria-label={item.label}
                     aria-pressed={activeImageIndex === i}
-                    className={`relative h-12 w-12 shrink-0 overflow-hidden rounded-md border bg-brand-teal-deep ${pictureFill} ${focusRing} motion-safe:transition-all motion-safe:duration-200 sm:h-14 sm:w-14 ${
+                    className={`relative inline-flex min-h-11 min-w-11 h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md border bg-brand-teal-deep lg:block ${pictureFill} ${focusRing} motion-safe:transition-all motion-safe:duration-200 sm:h-14 sm:w-14 ${
                       activeImageIndex === i
                         ? 'border-brand-green ring-1 ring-brand-green ring-offset-1 ring-offset-canvas-dark'
                         : 'border-hairline-dark opacity-70 hover:opacity-100'
@@ -256,7 +256,7 @@ export function WorkFrame({ project, index }: WorkFrameProps) {
         </div>
 
         <div className="p-6 sm:p-8">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-brand-green">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green">
             Project 0{index + 1}
           </p>
           <h3 className="mt-3 font-display text-3xl font-medium leading-[1.15] text-on-dark">

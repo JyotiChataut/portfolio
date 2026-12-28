@@ -72,7 +72,7 @@ export function Hero() {
       >
         <motion.p
           variants={item}
-          className="font-mono text-xs uppercase tracking-[0.14em] text-on-dark"
+          className="font-mono text-xs uppercase tracking-[0.12em] text-on-dark"
         >
           Jyoti Chataut — Frontend &amp; Design
         </motion.p>
@@ -80,7 +80,7 @@ export function Hero() {
           variants={item}
           className="hero-title font-display font-medium tracking-[-0.03em] leading-[0.95] text-[clamp(3.5rem,9vw,8rem)]"
         >
-          Fullstack craft, built to scale.
+          Fullstack craft, built to <span className="font-serif italic font-normal">scale</span>.
         </motion.h1>
         <motion.p variants={item} className="mx-auto max-w-xl text-lg text-on-dark">
           Interfaces people feel; backends teams trust.

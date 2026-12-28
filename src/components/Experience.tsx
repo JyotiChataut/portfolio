@@ -34,14 +34,14 @@ export function Experience() {
   return (
     <section id="experience" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <SectionReveal className="mx-auto max-w-[1280px]">
-        <div className="grid gap-10 rounded-lg border border-hairline bg-canvas p-8 sm:p-10 lg:grid-cols-12 lg:p-14">
-          <div className="lg:col-span-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green-dark">Experience</p>
+        <div className="grid gap-10 rounded-lg border border-hairline bg-canvas lg:grid-cols-12">
+          <div className="py-8 sm:py-10 lg:col-span-4 lg:py-14">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green-dark">Experience</p>
             <h2 className="mt-3 font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-ink sm:text-5xl">
               Work and practice
             </h2>
           </div>
-          <div className="lg:col-span-8">
+          <div className="p-8 sm:p-10 lg:col-span-8 lg:p-14">
             <ol className="space-y-8">
               {experiences.map((experience) => (
                 <li key={experience.title} className="border-l border-hairline-strong pl-5 sm:pl-6">
@@ -60,7 +60,7 @@ export function Experience() {
             </ol>
 
             <div className="mt-10 border-t border-hairline pt-8">
-              <h3 className="text-[11px] font-semibold uppercase tracking-[1px] text-brand-green-dark">
+              <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green-dark">
                 Professional Skills
               </h3>
               <ul className="mt-4 flex flex-wrap gap-2">

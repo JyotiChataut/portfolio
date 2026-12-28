@@ -141,7 +141,7 @@ export function Navbar() {
           onClick={onClick}
           aria-current={isActive ? 'location' : undefined}
           className={`block px-3 py-1.5 text-sm transition-colors ${focusRing} rounded-full ${
-            isActive ? 'font-semibold text-on-dark' : 'font-medium text-on-dark-muted hover:text-on-dark'
+            isActive ? 'font-semibold text-on-dark' : 'font-medium text-[#e7f2ed] hover:text-on-dark'
           }`}
         >
           {link.label}
@@ -168,7 +168,7 @@ export function Navbar() {
         <div
           className={`mx-auto flex h-14 max-w-[1280px] items-center justify-between px-4 transition-colors sm:px-5 ${
             scrolled
-              ? 'rounded-full border border-hairline-dark bg-[#001E2B]/70 backdrop-blur-md'
+              ? 'rounded-full border border-hairline-dark bg-[#001E2B]/85 backdrop-blur-md'
               : 'rounded-full border border-transparent bg-transparent'
           }`}
         >
@@ -196,7 +196,7 @@ export function Navbar() {
             <button
               ref={menuButtonRef}
               type="button"
-              className={`flex h-9 w-9 flex-col items-center justify-center gap-[5px] rounded-full lg:hidden ${focusRing}`}
+              className={`inline-flex min-h-11 min-w-11 flex-col items-center justify-center gap-[5px] rounded-full lg:hidden ${focusRing}`}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"

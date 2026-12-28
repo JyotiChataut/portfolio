@@ -8,7 +8,7 @@ export function MoreProjects() {
 
   return (
     <div className="mt-20 border-t border-hairline-dark pt-16 lg:mt-28 lg:pt-20">
-      <h3 className="font-display text-3xl font-medium leading-[1.15] tracking-[-0.02em] text-on-dark sm:text-4xl">
+      <h3 className="font-display text-2xl font-medium leading-[1.15] tracking-[-0.02em] text-on-dark">
         More projects
       </h3>
 
@@ -19,7 +19,7 @@ export function MoreProjects() {
             className="flex flex-col justify-between rounded-xl border border-hairline-dark bg-canvas-dark/80 p-6 backdrop-blur-sm transition-colors hover:border-brand-green sm:p-8"
           >
             <div>
-              <h4 className="font-display text-2xl font-medium leading-[1.2] text-on-dark">
+              <h4 className="font-display text-xl font-medium leading-[1.2] text-on-dark">
                 {project.title}
               </h4>
               <p className="mt-3 text-base leading-[1.6] text-on-dark-muted">
