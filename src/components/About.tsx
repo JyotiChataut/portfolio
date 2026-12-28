@@ -2,7 +2,7 @@ import { SectionReveal } from './SectionReveal'
 
 export function About() {
   return (
-    <section id="about" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <section id="about" className="scroll-mt-16 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <SectionReveal className="mx-auto grid max-w-[1280px] gap-10 rounded-lg border border-hairline bg-canvas lg:grid-cols-12">
         <div className="py-8 sm:py-10 lg:col-span-4 lg:py-14">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green-dark">Who I am</p>

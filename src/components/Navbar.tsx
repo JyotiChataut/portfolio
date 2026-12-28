@@ -4,13 +4,13 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
 const navLinks = [
-  { id: 'work', label: 'Work' },
+  { id: 'projects', label: 'Projects' },
   { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
 ]
 
 const contactLink = { id: 'contact', label: 'Contact' }
-const observedIds = ['hero', ...navLinks.map((link) => link.id), contactLink.id]
 
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green'
@@ -42,19 +42,20 @@ export function Navbar() {
   }, [])
 
   useEffect(() => {
-    const sections = observedIds
-      .map((id) => document.getElementById(id))
+    const sections = navLinks
+      .map((link) => document.getElementById(link.id))
       .filter((el): el is HTMLElement => el !== null)
 
     if (sections.length === 0) return
 
+    const visible = new Set<string>()
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id === 'hero' ? '' : entry.target.id)
-          }
+          if (entry.isIntersecting) visible.add(entry.target.id)
+          else visible.delete(entry.target.id)
         }
+        setActive(visible.size === 1 ? Array.from(visible)[0] : '')
       },
       { rootMargin: '-40% 0px -55% 0px' },
     )
@@ -132,6 +133,7 @@ export function Navbar() {
     link: { id: string; label: string },
     onClick?: () => void,
     layoutId = 'nav-underline-desktop',
+    mobile = false,
   ) => {
     const isActive = active === link.id
     return (
@@ -140,15 +142,17 @@ export function Navbar() {
           href={`#${link.id}`}
           onClick={onClick}
           aria-current={isActive ? 'location' : undefined}
-          className={`block px-3 py-1.5 text-sm transition-colors ${focusRing} rounded-full ${
-            isActive ? 'font-semibold text-on-dark' : 'font-medium text-[#e7f2ed] hover:text-on-dark'
+          className={`${mobile ? 'flex min-h-11 w-full items-center px-4 py-2' : 'block px-3 py-1.5'} text-sm font-medium transition-colors ${focusRing} ${
+            isActive ? 'text-on-dark' : 'text-[#e7f2ed] hover:text-on-dark'
           }`}
         >
           {link.label}
         </a>
         {isActive ? (
           <motion.span
-            className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-brand-green"
+            className={`absolute bottom-0 h-0.5 rounded-full bg-brand-green ${
+              mobile ? 'left-4 right-4' : 'left-3 right-3'
+            }`}
             layoutId={layoutId}
             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
           />
@@ -160,35 +164,34 @@ export function Navbar() {
   return (
     <>
       <motion.nav
-        className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 lg:px-8"
+        className="fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)]"
         initial={reduceMotion ? false : { y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: reduceMotion ? 0 : 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         <div
-          className={`mx-auto flex h-14 max-w-[1280px] items-center justify-between px-4 transition-colors sm:px-5 ${
+          className={`h-16 border-b px-4 transition-colors sm:px-6 lg:px-8 ${
             scrolled
-              ? 'rounded-full border border-hairline-dark bg-[#001E2B]/85 backdrop-blur-md'
-              : 'rounded-full border border-transparent bg-transparent'
+              ? 'border-hairline-dark bg-[#001E2B]/90 backdrop-blur-md'
+              : 'border-transparent bg-transparent'
           }`}
         >
-          <a
-            href="#hero"
-            className={`flex items-center gap-2 rounded-full font-display text-lg font-medium tracking-[-0.02em] text-on-dark ${focusRing}`}
-          >
-            <span className="h-3.5 w-3.5 rounded-full bg-brand-green" aria-hidden="true" />
-            Jyoti Chataut
-          </a>
+          <div className="relative mx-auto flex h-full max-w-[1280px] items-center justify-between">
+            <a
+              href="#hero"
+              className={`inline-flex items-center gap-2 font-display text-lg font-medium tracking-[-0.02em] text-on-dark ${focusRing}`}
+            >
+              <span className="h-3.5 w-3.5 rounded-full bg-brand-green" aria-hidden="true" />
+              Jyoti Chataut
+            </a>
 
-          <div className="flex items-center gap-3">
-            <ul className="hidden items-center gap-1 lg:flex">
-              {navLinks.map((link) => renderNavLink(link, undefined, 'nav-underline-desktop'))}
+            <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
+              {navLinks.map((link) => renderNavLink(link))}
             </ul>
 
             <a
               href={`#${contactLink.id}`}
-              aria-current={active === contactLink.id ? 'location' : undefined}
-              className={`hidden rounded-full bg-brand-green px-4 py-1.5 text-sm font-semibold text-on-primary transition-colors hover:bg-brand-green-mid lg:inline-flex ${focusRing}`}
+              className={`hidden rounded-full bg-brand-green px-5 py-2 text-sm font-semibold text-on-primary lg:inline-flex ${focusRing}`}
             >
               {contactLink.label}
             </a>
@@ -196,7 +199,7 @@ export function Navbar() {
             <button
               ref={menuButtonRef}
               type="button"
-              className={`inline-flex min-h-11 min-w-11 flex-col items-center justify-center gap-[5px] rounded-full lg:hidden ${focusRing}`}
+              className={`inline-flex min-h-11 min-w-11 flex-col items-center justify-center gap-[5px] lg:hidden ${focusRing}`}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -228,7 +231,7 @@ export function Navbar() {
             key="mobile-menu"
             ref={menuPanelRef}
             id="mobile-menu"
-            className="fixed inset-x-3 top-20 z-40 rounded-2xl border border-hairline-dark bg-[#001E2B]/90 p-3 backdrop-blur-md lg:hidden"
+            className="fixed inset-x-0 top-16 z-40 border-b border-hairline-dark bg-[#001E2B]/90 px-4 pb-4 pt-2 backdrop-blur-md lg:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -236,14 +239,13 @@ export function Navbar() {
           >
             <ul className="space-y-1">
               {navLinks.map((link) =>
-                renderNavLink(link, () => setMenuOpen(false), 'nav-underline-mobile'),
+                renderNavLink(link, () => setMenuOpen(false), 'nav-underline-mobile', true),
               )}
             </ul>
             <a
               href={`#${contactLink.id}`}
               onClick={() => setMenuOpen(false)}
-              aria-current={active === contactLink.id ? 'location' : undefined}
-              className={`mt-3 flex w-full items-center justify-center rounded-full bg-brand-green px-4 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-brand-green-mid ${focusRing}`}
+              className={`mt-3 flex min-h-11 w-full items-center justify-center rounded-full bg-brand-green px-5 py-2 text-sm font-semibold text-on-primary ${focusRing}`}
             >
               {contactLink.label}
             </a>

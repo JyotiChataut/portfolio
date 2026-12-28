@@ -10,7 +10,7 @@ const links = [
 
 export function Contact() {
   return (
-    <DarkBand id="contact" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <DarkBand id="contact" className="scroll-mt-16 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <SectionReveal className="mx-auto max-w-[1280px]">
         <ScrollThread
           viewBox="0 0 100 200"

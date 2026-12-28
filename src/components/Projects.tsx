@@ -92,7 +92,7 @@ function AnimatedStack({ listRef, frameProjects }: AnimatedStackProps) {
   )
 }
 
-export function Work() {
+export function Projects() {
   const listRef = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
   const [isDesktop, setIsDesktop] = useState(false)
@@ -109,7 +109,7 @@ export function Work() {
   const enableScale = isDesktop && !reduceMotion
 
   return (
-    <DarkBand id="work" className="relative overflow-visible px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <DarkBand id="projects" className="scroll-mt-16 relative overflow-visible px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <div className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[18vw] lg:block">
         <ScrollThread
           viewBox="0 0 100 1000"
@@ -120,7 +120,7 @@ export function Work() {
       <div className="relative z-10 mx-auto max-w-[1280px]">
         <div className="mb-10 max-w-3xl">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green">
-            Selected work
+            Selected projects
           </p>
           <h2 className="mt-3 font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-on-dark sm:text-5xl">
             Project patches in the weave

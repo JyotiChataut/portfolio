@@ -79,9 +79,9 @@ src/
 │   ├── DarkBand.tsx        # dark-surface observer wrapper for Light Loom
 │   ├── Seam.tsx            # gradient transitions between dark and light bands
 │   ├── ScrollThread.tsx    # scroll-drawn SVG thread accent
-│   ├── Navbar.tsx          # floating pill nav & mobile drawer
+│   ├── Navbar.tsx          # full-width sticky nav bar & mobile drawer
 │   ├── Hero.tsx
-│   ├── Work.tsx            # sticky stacked project showcase
+│   ├── Projects.tsx        # sticky stacked project showcase
 │   ├── WorkFrame.tsx       # device/photo project card & gallery carousel
 │   ├── Lightbox.tsx        # accessible portal image lightbox
 │   ├── CaseStudy.tsx       # animated case study disclosure panel

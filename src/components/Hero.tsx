@@ -87,10 +87,10 @@ export function Hero() {
         </motion.p>
         <motion.div variants={item} className="flex flex-wrap items-center justify-center gap-3">
           <a
-            href="#work"
+            href="#projects"
             className={`rounded-full bg-brand-green px-6 py-3 text-sm font-semibold text-on-primary hover:bg-brand-green-mid ${focusRing}`}
           >
-            View work
+            View projects
           </a>
           <a
             href="#contact"

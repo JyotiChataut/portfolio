@@ -32,7 +32,7 @@ const professionalSkills = [
 
 export function Experience() {
   return (
-    <section id="experience" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <section id="experience" className="scroll-mt-16 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <SectionReveal className="mx-auto max-w-[1280px]">
         <div className="grid gap-10 rounded-lg border border-hairline bg-canvas lg:grid-cols-12">
           <div className="py-8 sm:py-10 lg:col-span-4 lg:py-14">

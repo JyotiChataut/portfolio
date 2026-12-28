@@ -7,7 +7,7 @@ import { Hobbies } from '@/components/Hobbies'
 import { Navbar } from '@/components/Navbar'
 import { Seam } from '@/components/Seam'
 import { Skills } from '@/components/Skills'
-import { Work } from '@/components/Work'
+import { Projects } from '@/components/Projects'
 
 export default function Home() {
   return (
@@ -17,7 +17,7 @@ export default function Home() {
       </header>
       <main className="relative z-10">
         <Hero />
-        <Work />
+        <Projects />
         <Seam from="dark" />
         <div className="relative bg-canvas">
           <About />

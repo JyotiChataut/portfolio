@@ -33,7 +33,7 @@ const skillThreads = [
 
 export function Skills() {
   return (
-    <section id="skills" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <section id="skills" className="scroll-mt-16 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <SectionReveal className="mx-auto max-w-[1280px]">
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green-dark">What I work with</p>
         <h2 className="mt-3 max-w-2xl font-display text-4xl font-medium leading-[1.1] tracking-[-0.5px] text-ink sm:text-5xl">
