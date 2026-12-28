@@ -169,7 +169,7 @@ export function WorkFrame({ project, index, total }: WorkFrameProps) {
                   href={project.url}
                   target="_blank"
                   rel="noreferrer"
-                  className={`rounded-full bg-brand-green px-5 py-2.5 text-sm font-semibold leading-[1.3] text-on-primary transition-colors hover:bg-brand-green-mid ${focusRing}`}
+                  className={`inline-flex min-h-11 items-center rounded-full bg-brand-green px-5 py-2.5 text-sm font-semibold leading-[1.3] text-on-primary transition-colors hover:bg-brand-green-mid ${focusRing}`}
                 >
                   Live
                 </a>
@@ -179,7 +179,7 @@ export function WorkFrame({ project, index, total }: WorkFrameProps) {
                   href={project.repo}
                   target="_blank"
                   rel="noreferrer"
-                  className={`rounded-full border border-hairline-dark px-5 py-2.5 text-sm font-semibold leading-[1.3] text-on-dark transition-colors hover:border-brand-green hover:text-brand-green ${focusRing}`}
+                  className={`inline-flex min-h-11 items-center rounded-full border border-hairline-dark px-5 py-2.5 text-sm font-semibold leading-[1.3] text-on-dark transition-colors hover:border-brand-green hover:text-brand-green ${focusRing}`}
                 >
                   Repo
                 </a>

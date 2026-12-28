@@ -179,7 +179,7 @@ export function Navbar() {
           <div className="relative mx-auto flex h-full max-w-[1280px] items-center justify-between">
             <a
               href="#hero"
-              className={`inline-flex items-center gap-2 font-display text-lg font-medium tracking-[-0.02em] text-on-dark ${focusRing}`}
+              className={`inline-flex min-h-11 items-center gap-2 font-display text-lg font-medium tracking-[-0.02em] text-on-dark ${focusRing}`}
             >
               <span className="h-3.5 w-3.5 rounded-full bg-brand-green" aria-hidden="true" />
               Jyoti Chataut
