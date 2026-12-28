@@ -262,8 +262,8 @@ export function WorkFrame({ project, index }: WorkFrameProps) {
           <h3 className="mt-3 font-display text-3xl font-medium leading-[1.15] text-on-dark">
             {project.title}
           </h3>
-          <p className="mt-4 max-w-[60ch] text-base leading-[1.6] text-on-dark-muted">
-            {project.description}
+          <p className="mt-4 truncate text-base leading-[1.6] text-on-dark-muted">
+            {project.description.split('. ')[0]}
           </p>
 
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">

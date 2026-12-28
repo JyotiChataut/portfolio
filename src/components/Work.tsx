@@ -4,44 +4,91 @@ import {
   motion,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
   type MotionValue,
 } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { projects, type Project } from '@/data/projects'
-import { CraftBand } from './CraftBand'
 import { DarkBand } from './DarkBand'
 import { MoreProjects } from './MoreProjects'
 import { ScrollThread } from './ScrollThread'
 import { WorkFrame } from './WorkFrame'
+
+type FeaturedLabelProps = {
+  index: number
+  total: number
+}
 
 type StackItemProps = {
   project: Project
   index: number
   total: number
   scrollYProgress: MotionValue<number>
-  enableScale: boolean
 }
 
-function StackItem({ project, index, total, scrollYProgress, enableScale }: StackItemProps) {
+type AnimatedStackProps = {
+  listRef: RefObject<HTMLDivElement>
+  frameProjects: Project[]
+}
+
+function FeaturedLabel({ index, total }: FeaturedLabelProps) {
+  return (
+    <p className="font-mono text-xs uppercase tracking-[0.14em] text-brand-green">
+      Featured 0{index + 1} / 0{total}
+    </p>
+  )
+}
+
+function StackItem({ project, index, total, scrollYProgress }: StackItemProps) {
   const scale = useTransform(
     scrollYProgress,
     [index / total, 1],
-    [1, 1 - 0.03 * (total - 1 - index)],
+    [1, 1 - 0.015 * (total - 1 - index)],
   )
 
   return (
-    <motion.div
-      className="mb-10 origin-top lg:sticky lg:top-24 lg:mb-[18vh]"
-      style={{
-        scale: enableScale ? scale : 1,
-        transformOrigin: 'top center',
-      }}
-    >
-      <div className="lg:max-h-[calc(100svh-7rem)]">
-        <WorkFrame project={project} index={index} />
-      </div>
-    </motion.div>
+    <div>
+      <motion.div
+        className="origin-top lg:sticky lg:top-24"
+        style={{
+          scale,
+          transformOrigin: 'top center',
+        }}
+      >
+        <FeaturedLabel index={index} total={total} />
+        <div className="mt-3 lg:max-h-[calc(100svh-7rem)]">
+          <WorkFrame project={project} index={index} />
+        </div>
+      </motion.div>
+      <div className="hidden lg:block lg:min-h-[100svh]" aria-hidden="true" />
+    </div>
+  )
+}
+
+function AnimatedStack({ listRef, frameProjects }: AnimatedStackProps) {
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ['start start', 'end end'],
+  })
+  const smoothed = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001,
+  })
+
+  return (
+    <div ref={listRef}>
+      {frameProjects.map((project, index) => (
+        <StackItem
+          key={project.id}
+          project={project}
+          index={index}
+          total={frameProjects.length}
+          scrollYProgress={smoothed}
+        />
+      ))}
+    </div>
   )
 }
 
@@ -57,11 +104,6 @@ export function Work() {
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
   }, [])
-
-  const { scrollYProgress } = useScroll({
-    target: listRef,
-    offset: ['start start', 'end end'],
-  })
 
   const frameProjects = projects.filter((project) => project.variant === 'frame')
   const enableScale = isDesktop && !reduceMotion
@@ -88,20 +130,21 @@ export function Work() {
           </p>
         </div>
 
-        <div ref={listRef}>
-          {frameProjects.map((project, index) => (
-            <StackItem
-              key={project.id}
-              project={project}
-              index={index}
-              total={frameProjects.length}
-              scrollYProgress={scrollYProgress}
-              enableScale={enableScale}
-            />
-          ))}
-        </div>
+        {enableScale ? (
+          <AnimatedStack listRef={listRef} frameProjects={frameProjects} />
+        ) : (
+          <div ref={listRef}>
+            {frameProjects.map((project, index) => (
+              <div key={project.id} className="mb-10">
+                <FeaturedLabel index={index} total={frameProjects.length} />
+                <div className="mt-3">
+                  <WorkFrame project={project} index={index} />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
 
-        <CraftBand />
         <MoreProjects />
       </div>
     </DarkBand>
