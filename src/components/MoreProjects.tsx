@@ -4,7 +4,9 @@ const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green'
 
 export function MoreProjects() {
-  const compactProjects = projects.filter((project) => project.variant === 'compact')
+  const compactProjects = projects
+    .map((project, index) => ({ project, index }))
+    .filter(({ project }) => project.variant === 'compact')
 
   return (
     <div className="mt-20 border-t border-hairline-dark pt-16 lg:mt-28 lg:pt-20">
@@ -13,13 +15,16 @@ export function MoreProjects() {
       </h3>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        {compactProjects.map((project) => (
+        {compactProjects.map(({ project, index }) => (
           <article
             key={project.id}
             className="flex flex-col justify-between rounded-xl border border-hairline-dark bg-canvas-dark/80 p-6 backdrop-blur-sm transition-colors hover:border-brand-green sm:p-8"
           >
             <div>
-              <h4 className="font-display text-xl font-medium leading-[1.2] text-on-dark">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green">
+                {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+              </p>
+              <h4 className="mt-3 font-display text-xl font-medium leading-[1.2] text-on-dark">
                 {project.title}
               </h4>
               <p className="mt-3 text-base leading-[1.6] text-on-dark-muted">

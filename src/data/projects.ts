@@ -12,6 +12,7 @@ export type Project = {
     src: string;
     label: string;
   }[];
+  architecture?: string[][];
   caseStudy: {
     problem: string;
     approach: string;
@@ -43,6 +44,11 @@ export const projects: Project[] = [
         label: "Merchant Dashboard",
       },
       { src: "/images/nuvola-merchant-login.jpg", label: "Console Auth" },
+    ],
+    architecture: [
+      ["Next.js 14 storefront", "Merchant CMS"],
+      ["Fastify 5 API · role-based access"],
+      ["PostgreSQL · Drizzle ORM"],
     ],
     caseStudy: {
       problem:
